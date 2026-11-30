@@ -1,0 +1,94 @@
+{
+  "id": "sort_or_carryover",
+  "campaign": "sortOrCarryover",
+  "world": "royalCrest",
+  "act": 1,
+  "number": 1,
+  "title": "Episode 1 — Sort or Carryover",
+  "description": "A leaked exam paper pulls you into a campus syndicate just as the senate opens an investigation.",
+  "startScene": "paper",
+  "scenes": {
+    "paper": {
+      "time": "night",
+      "beats": [
+        {
+          "type": "cutscene",
+          "cards": [
+            {
+              "title": "Sort or Carryover",
+              "text": "Final year at Royal Crest. Fees are due, graduation is close, and a message arrives promising an exam paper before the exam. By morning, three people are calling you the middleman."
+            }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "A lecturer's assistant hints that marks can be arranged. A student who refused says somebody is threatening to ruin her future. Then a leaked paper turns up in the class group chat."
+        },
+        {
+          "type": "choice",
+          "speaker": "player",
+          "text": "What do you do before the senate hears about the leak?",
+          "options": [
+            {
+              "text": "Stop passing messages and help the affected students report the pressure safely.",
+              "effects": { "goto": "support", "changeStat": { "conscience": 8, "campusRep": 5, "donsHeat": -3 } }
+            },
+            {
+              "text": "Stay in the middle, telling yourself you can control the damage.",
+              "effects": { "goto": "middle", "changeStat": { "conscience": -7, "donsHeat": 8, "scandal": 5 } }
+            }
+          ]
+        }
+      ]
+    },
+    "support": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "You find a staff member outside the chain of command and ask for a confidential meeting. The students decide together what to share; nobody is asked to trade silence for a grade."
+        },
+        { "type": "goto", "scene": "senate" }
+      ]
+    },
+    "middle": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "Every favour creates another person who can call in a favour. When the senate announces its inquiry, your phone will not stop vibrating and nobody takes responsibility for the threats."
+        },
+        { "type": "goto", "scene": "senate" }
+      ]
+    },
+    "senate": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "The senate panel wants your account. The student who faced pressure is waiting outside with a friend. Your final year can still end in a way you can live with."
+        },
+        {
+          "type": "choice",
+          "speaker": "player",
+          "text": "What will you put on the record?",
+          "options": [
+            {
+              "text": "Tell the panel what you know and support a fair process for the students involved.",
+              "effects": { "ending": "sort_honestGraduation", "changeStat": { "conscience": 10, "campusRep": 8, "donsHeat": -5 } }
+            },
+            {
+              "text": "Share the evidence through a trusted channel, then accept the investigation's outcome.",
+              "effects": { "ending": "sort_exposed", "changeStat": { "conscience": 7, "scandal": 5, "donsHeat": 5 } }
+            },
+            {
+              "text": "Protect the syndicate and let the students carry the consequences.",
+              "effects": { "ending": "sort_carryover", "changeStat": { "conscience": -12, "donsHeat": 15, "scandal": 12 } }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

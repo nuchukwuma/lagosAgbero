@@ -207,5 +207,65 @@
   "the_teacher": {
     "tier": "good",
     "comment": "You didn't take the chair; you sat beside it and taught. Professor would pretend not to be proud. There are louder endings, but few kinder ones."
+  },
+  "abuja_clearRecord": {
+    "tier": "best",
+    "comment": "You chose a public process over a borrowed image. The proposal is smaller; your name is still yours."
+  },
+  "abuja_wuseStart": {
+    "tier": "good",
+    "comment": "No ministry shortcut, no grand entrance. The rent remains real, and so does the work you chose."
+  },
+  "abuja_mirageFalls": {
+    "tier": "bad",
+    "comment": "The borrowed watch went home. The promises did not. A shiny reputation is expensive when the questions arrive."
+  },
+  "creek_leaveTogether": {
+    "tier": "best",
+    "comment": "You made a way out for someone else and chose truth over the crew's fear. The neighbourhood has a chance to start over."
+  },
+  "creek_newShore": {
+    "tier": "good",
+    "comment": "Walking away did not fix the creek, but it gave your neighbours a person they can trust again."
+  },
+  "creek_tideTurns": {
+    "tier": "bad",
+    "comment": "The crew kept its place and lost its trust. Suspicion is a poor kind of protection."
+  },
+  "forbes_cleanBuild": {
+    "tier": "best",
+    "comment": "A first invoice you can explain beats a penthouse you cannot. The product is small, and the future is still yours."
+  },
+  "forbes_tellTheTruth": {
+    "tier": "good",
+    "comment": "You faced the damage and cooperated with the people trying to understand it. There is a cost, but no cover story."
+  },
+  "forbes_emptyPenthouse": {
+    "tier": "bad",
+    "comment": "The lifestyle looked rich in a photograph. The unexplained money left a trail, and the room got quiet."
+  },
+  "oga_fairSettlement": {
+    "tier": "best",
+    "comment": "You made the dispute public and started a stall with clear terms. The market still has problems; your customers know where you stand."
+  },
+  "oga_ownName": {
+    "tier": "good",
+    "comment": "One table, one sign and a reputation built on work customers can see. That name is finally yours."
+  },
+  "oga_marketCrown": {
+    "tier": "bad",
+    "comment": "You won the market's crown and inherited its worst rules. The next apprentice is watching."
+  },
+  "sort_honestGraduation": {
+    "tier": "best",
+    "comment": "You protected the students facing pressure and let a fair process run. The delay is hard; the graduation is yours."
+  },
+  "sort_exposed": {
+    "tier": "good",
+    "comment": "You told the truth and helped the students who were targeted. The final result is complicated, but it is not a lie."
+  },
+  "sort_carryover": {
+    "tier": "bad",
+    "comment": "You protected the syndicate and left students with the consequences. A mark cannot make that bargain fair."
   }
 }

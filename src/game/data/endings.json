@@ -2041,5 +2041,140 @@
       "Rule 53, in your handwriting: \"Nobody gives you a receipt for nothing. So give one.\""
     ],
     "hint": "Somebody has to teach the next JJC."
+  },
+  "abuja_clearRecord": {
+    "campaign": "abujaMirage",
+    "title": "A Name on the Record",
+    "epilogue": [
+      "The proposal is smaller than the billboard your contact promised. It is also yours, and every cost has a line beside it.",
+      "You return the watch, pay what you can toward the Wuse rent, and keep the procurement desk's number for the right reasons."
+    ],
+    "hint": "Choose the public process over the performance."
+  },
+  "abuja_wuseStart": {
+    "campaign": "abujaMirage",
+    "title": "Room in Wuse",
+    "epilogue": [
+      "The ministry contract goes to somebody else. You take a job in Wuse and learn how to make a budget that does not need a borrowed watch.",
+      "The rent notice is still a problem. It is no longer a secret."
+    ],
+    "hint": "A quiet start can outlast a loud promise."
+  },
+  "abuja_mirageFalls": {
+    "campaign": "abujaMirage",
+    "title": "The Mirage",
+    "epilogue": [
+      "The promises grow faster than the work. When the questions arrive, the borrowed watch is already back with its owner.",
+      "Your name makes the news for one afternoon. Your landlord remembers it for much longer."
+    ],
+    "hint": "A bigger image makes a harder fall."
+  },
+  "creek_leaveTogether": {
+    "campaign": "creekConfraternity",
+    "title": "A Way Out Together",
+    "epilogue": [
+      "You give a truthful account and help the younger student find a safer place to stay.",
+      "The neighbourhood meeting is small, but nobody has to prove loyalty by frightening the next person."
+    ],
+    "hint": "Make room for someone else to leave."
+  },
+  "creek_newShore": {
+    "campaign": "creekConfraternity",
+    "title": "A New Shore",
+    "epilogue": [
+      "You walk away from the crew. Some people call it cowardice; the fish seller calls it a beginning.",
+      "The creek keeps its secrets. The neighbours begin to keep each other."
+    ],
+    "hint": "Brotherhood is not the same as fear."
+  },
+  "creek_tideTurns": {
+    "campaign": "creekConfraternity",
+    "title": "The Tide Turns",
+    "epilogue": [
+      "The crew keeps its place for a while, but nobody trusts the person beside them.",
+      "Election season ends. The silence after it is not peace."
+    ],
+    "hint": "Suspicion protects nobody for long."
+  },
+  "forbes_cleanBuild": {
+    "campaign": "forbesTrap",
+    "title": "The Small, Real Company",
+    "epilogue": [
+      "The team freezes the suspicious payment and starts again with a smaller product and clearer customers.",
+      "There is no penthouse launch party. There is a first invoice you can explain."
+    ],
+    "hint": "Build something you can show in daylight."
+  },
+  "forbes_tellTheTruth": {
+    "campaign": "forbesTrap",
+    "title": "Open Books",
+    "epilogue": [
+      "You cooperate with the investigation and give the people affected a chance to be heard.",
+      "The startup may not survive. Your team has a future that is not built on a secret."
+    ],
+    "hint": "Accountability is a choice, not a shortcut."
+  },
+  "forbes_emptyPenthouse": {
+    "campaign": "forbesTrap",
+    "title": "An Empty Penthouse",
+    "epilogue": [
+      "The lifestyle photographs look convincing until the questions start.",
+      "The money bought a view. It did not buy a way out of the story you told."
+    ],
+    "hint": "Every unexplained transfer leaves a thread."
+  },
+  "oga_fairSettlement": {
+    "campaign": "ogaApprentice",
+    "title": "A Fair Settlement",
+    "epilogue": [
+      "The union records the dispute and Oga pays what he owes. The market does not become fair overnight, but your case is no longer a rumour.",
+      "You open a repair stall with the price and the warranty written where every customer can see them."
+    ],
+    "hint": "Bring the dispute into the open."
+  },
+  "oga_ownName": {
+    "campaign": "ogaApprentice",
+    "title": "Your Own Name",
+    "epilogue": [
+      "Your shop starts with one table and a sign you painted yourself.",
+      "Customers return because the phone works and the terms were clear. That is a slower kind of reputation, and it belongs to you."
+    ],
+    "hint": "Trust can be built one repair at a time."
+  },
+  "oga_marketCrown": {
+    "campaign": "ogaApprentice",
+    "title": "The Market Crown",
+    "epilogue": [
+      "You get a powerful stall and inherit the rules that made your own apprenticeship miserable.",
+      "The market calls you Oga now. The apprentices still watch what you do."
+    ],
+    "hint": "Power can repeat the very system it escaped."
+  },
+  "sort_honestGraduation": {
+    "campaign": "sortOrCarryover",
+    "title": "A Graduation You Earned",
+    "epilogue": [
+      "The panel hears from the students who faced pressure, and the exam is handled through a fair process.",
+      "Your graduation is delayed by a semester. At the ceremony, your mother says the wait was worth it."
+    ],
+    "hint": "Protect people, then let the facts speak."
+  },
+  "sort_exposed": {
+    "campaign": "sortOrCarryover",
+    "title": "The Paper Trail",
+    "epilogue": [
+      "The investigation finds a wider network than anyone expected. You answer for the part you played and help the students who were targeted.",
+      "The final result is not the one you planned. It is one you can explain."
+    ],
+    "hint": "Tell the truth before somebody else is forced to."
+  },
+  "sort_carryover": {
+    "campaign": "sortOrCarryover",
+    "title": "Carryover",
+    "epilogue": [
+      "The panel closes in on the syndicate, but the students who had the least power pay the biggest price.",
+      "You keep your place in the network and lose the people who once trusted you."
+    ],
+    "hint": "A grade is not worth making someone else's future a bargaining chip."
   }
 }

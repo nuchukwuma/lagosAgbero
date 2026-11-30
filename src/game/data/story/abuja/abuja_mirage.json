@@ -1,0 +1,94 @@
+{
+  "id": "abuja_mirage",
+  "campaign": "abujaMirage",
+  "world": "maitama",
+  "act": 1,
+  "number": 1,
+  "title": "Episode 1 — The Maitama Mirage",
+  "description": "A borrowed watch and one ministry introduction turn a rent problem into a test of who you want to be.",
+  "startScene": "arrival",
+  "scenes": {
+    "arrival": {
+      "time": "day",
+      "beats": [
+        {
+          "type": "cutscene",
+          "cards": [
+            {
+              "title": "The Maitama Mirage",
+              "text": "Abuja, Monday morning. Your watch is borrowed, your Wuse rent notice is not, and your only introduction to the ministry came from a cousin who says, \"Just look like you belong.\""
+            }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "The briefing room has cold air, warm smiles, and a contract proposal that could keep your landlord patient for one more month. The numbers are bigger than anything you have managed before."
+        },
+        {
+          "type": "choice",
+          "speaker": "player",
+          "text": "How do you make your first impression?",
+          "options": [
+            {
+              "text": "Tell the ministry contact you are new, and ask what the public process requires.",
+              "effects": { "goto": "openBooks", "changeStat": { "publicTrust": 6, "godfather": -2, "scandal": -2 } }
+            },
+            {
+              "text": "Wear the borrowed confidence. Promise a result before you know what the work involves.",
+              "effects": { "goto": "bigEntrance", "changeStat": { "publicTrust": -4, "godfather": 6, "scandal": 5 } }
+            }
+          ]
+        }
+      ]
+    },
+    "openBooks": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "Your contact looks surprised when you ask for the written brief and a proper competition. \"That is not how the big boys move,\" he says, but he gives you the address of the procurement desk."
+        },
+        { "type": "goto", "scene": "deadline" }
+      ]
+    },
+    "bigEntrance": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "The room remembers your promises. Before lunch, your contact wants a private favour in return. The borrowed watch feels heavier than it did on the bus."
+        },
+        { "type": "goto", "scene": "deadline" }
+      ]
+    },
+    "deadline": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "By evening, the rent notice is still on your phone. The ministry's proposal is due tomorrow, and you have one chance to choose what your name means before anyone prints it."
+        },
+        {
+          "type": "choice",
+          "speaker": "player",
+          "text": "The final call is yours.",
+          "options": [
+            {
+              "text": "Submit a modest, transparent proposal and return the watch.",
+              "effects": { "ending": "abuja_clearRecord", "changeStat": { "publicTrust": 8, "scandal": -5, "money": -12000 } }
+            },
+            {
+              "text": "Walk away from the inflated deal and take an ordinary job in Wuse.",
+              "effects": { "ending": "abuja_wuseStart", "changeStat": { "conscience": 5, "godfather": -5, "money": 4000 } }
+            },
+            {
+              "text": "Keep performing success until the promises catch up with you.",
+              "effects": { "ending": "abuja_mirageFalls", "changeStat": { "scandal": 12, "policeHeat": 8, "money": 30000 } }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

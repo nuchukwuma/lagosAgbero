@@ -1,8 +1,11 @@
 # Mini-games: three for every story
 
 Besides the 3D modes (fee runs, chases, the runner, the danfo, the conductor)
-and the 2D fights and dance battles, every story has three arcade mini-games
-of its own. They play full screen over the frozen street, like the fights.
+and the 2D fights and dance battles, the five original campaigns have three
+story-tied arcade mini-games each. The five newer, short-form campaigns focus
+on branching choices; the shared arcade games remain available from the
+title-screen Games menu. Arcade games play full screen over the frozen street,
+like the fights.
 
 | Story | Game | Mode id | Where you meet it | Free roam |
 |---|---|---|---|---|

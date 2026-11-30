@@ -1,0 +1,94 @@
+{
+  "id": "creek_confraternity",
+  "campaign": "creekConfraternity",
+  "world": "phWaterfront",
+  "act": 1,
+  "number": 1,
+  "title": "Episode 1 — Creek & Confraternity",
+  "description": "A promise of protection draws you toward a group whose idea of brotherhood keeps changing.",
+  "startScene": "arrival",
+  "scenes": {
+    "arrival": {
+      "time": "dusk",
+      "beats": [
+        {
+          "type": "cutscene",
+          "cards": [
+            {
+              "title": "Creek & Confraternity",
+              "text": "Port Harcourt, six months after graduation. The job board is empty. Your street is tense. A group of older boys offers protection, introductions, and money that smells like the creek."
+            }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "They call it brotherhood. They also expect silence when a neighbour's kiosk is damaged and a rival crew is blamed. Nobody will explain the rules twice."
+        },
+        {
+          "type": "choice",
+          "speaker": "player",
+          "text": "What do you do with the offer?",
+          "options": [
+            {
+              "text": "Refuse the initiation and organise the neighbours to keep the street safe together.",
+              "effects": { "goto": "neighbours", "changeStat": { "communityGoodwill": 8, "cultLoyalty": -2, "policeHeat": -2 } }
+            },
+            {
+              "text": "Accept a place at the edge of the group, telling yourself it is temporary.",
+              "effects": { "goto": "inside", "changeStat": { "cultLoyalty": 8, "rivalCultHatred": 4, "policeHeat": 5 } }
+            }
+          ]
+        }
+      ]
+    },
+    "neighbours": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "The first meeting is awkward and under-attended. Then a fish seller brings a lantern, a mechanic brings a chair, and the street starts looking after its own without asking who belongs to which crew."
+        },
+        { "type": "goto", "scene": "whistle" }
+      ]
+    },
+    "inside": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "The group welcomes you loudly and trusts you quietly. By the next week, election posters are going up and everyone has a different story about who leaked the meeting."
+        },
+        { "type": "goto", "scene": "whistle" }
+      ]
+    },
+    "whistle": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "A friend is accused of passing information to the police. No one has proof. A frightened younger student asks you whether leaving is still possible. The creek carries every rumour downstream."
+        },
+        {
+          "type": "choice",
+          "speaker": "player",
+          "text": "The night can still turn another way.",
+          "options": [
+            {
+              "text": "Help the younger student leave safely and give the police a truthful account.",
+              "effects": { "ending": "creek_leaveTogether", "changeStat": { "communityGoodwill": 10, "conscience": 8, "policeHeat": -4 } }
+            },
+            {
+              "text": "Step away from the crew and rebuild trust one neighbour at a time.",
+              "effects": { "ending": "creek_newShore", "changeStat": { "cultLoyalty": -8, "rivalCultHatred": -6, "communityGoodwill": 6 } }
+            },
+            {
+              "text": "Stay loyal to the crew and let suspicion decide who is safe.",
+              "effects": { "ending": "creek_tideTurns", "changeStat": { "cultLoyalty": 12, "rivalCultHatred": 10, "policeHeat": 12 } }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

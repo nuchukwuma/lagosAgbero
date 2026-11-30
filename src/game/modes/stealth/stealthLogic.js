@@ -108,7 +108,7 @@ export const SHRINE_ROUTES = [
 // The missions this logic plays. goal: 'takedowns' (every guard asleep opens
 // the way out) or 'loot' (take it, then get out).
 export const MISSIONS = {
-  backGate: { id: 'backGate', world: 'royalCrest', start: START, exit: GATE, cover: COVER, routes: ROUTES, goal: 'takedowns', time: TIME },
+  backGate: { id: 'backGate', world: 'royalCrest', start: START, exit: GATE, exitRadius: 5, cover: COVER, routes: ROUTES, goal: 'takedowns', time: TIME },
   shrineHeist: { id: 'shrineHeist', world: 'nkwoAgu', start: { x: 30, z: -9, facing: 30 }, exit: { x: 30, z: -9 }, cover: SHRINE_COVER, routes: SHRINE_ROUTES, goal: 'loot', loot: SHRINE_LOOT, time: 240 },
 }
 // ---------------------------------------------------------------- EFCC Raid Escape (the Lekki arc)

@@ -1,0 +1,94 @@
+{
+  "id": "forbes_trap",
+  "campaign": "forbesTrap",
+  "world": "lekki",
+  "act": 1,
+  "number": 1,
+  "title": "Episode 1 — The Forbes List Trap",
+  "description": "A funding crisis and an old friend's offer pit a real product against a life built for other people's cameras.",
+  "startScene": "runway",
+  "scenes": {
+    "runway": {
+      "time": "night",
+      "beats": [
+        {
+          "type": "cutscene",
+          "cards": [
+            {
+              "title": "The Forbes List Trap",
+              "text": "Lekki Phase 1, 1:17 a.m. Your startup's last payment has bounced. The demo still works, the rent does not, and an old school friend has sent a voice note about a shortcut to \"high-ticket clients.\""
+            }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "The voice note promises a flashy car, fast money, and no questions. It gives no clear account of who gets hurt. Your co-founder asks for one more month to build the product."
+        },
+        {
+          "type": "choice",
+          "speaker": "player",
+          "text": "Where do you put your last honest week?",
+          "options": [
+            {
+              "text": "Show the real demo to small businesses and ask your team to cut costs together.",
+              "effects": { "goto": "build", "changeStat": { "conscience": 7, "publicTrust": 5, "money": -2500 } }
+            },
+            {
+              "text": "Take your friend's invitation. You can decide how far to go later.",
+              "effects": { "goto": "shortcut", "changeStat": { "conscience": -8, "scandal": 5, "money": 12000 } }
+            }
+          ]
+        }
+      ]
+    },
+    "build": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "The first meetings are small, and nobody asks for a photograph. A shop owner pays for a plain tool that solves a plain problem. It is not a Forbes list, but it is a beginning."
+        },
+        { "type": "goto", "scene": "transfer" }
+      ]
+    },
+    "shortcut": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "The first transfer lands. Then comes a request you cannot put in a pitch deck. Your friend says not to worry; your conscience refuses to mute the notification."
+        },
+        { "type": "goto", "scene": "transfer" }
+      ]
+    },
+    "transfer": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "A client payment has arrived, but the story behind it does not add up. Your co-founder wants to freeze the account and seek proper advice. Your old friend says that would be disloyal."
+        },
+        {
+          "type": "choice",
+          "speaker": "player",
+          "text": "Your next choice will set the company's direction.",
+          "options": [
+            {
+              "text": "Stop accepting suspicious money, protect the team, and return what you can.",
+              "effects": { "ending": "forbes_cleanBuild", "changeStat": { "conscience": 10, "publicTrust": 8, "policeHeat": -3 } }
+            },
+            {
+              "text": "Tell the truth to the people affected and cooperate with the investigation.",
+              "effects": { "ending": "forbes_tellTheTruth", "changeStat": { "conscience": 8, "scandal": -5, "policeHeat": 3 } }
+            },
+            {
+              "text": "Keep the money and the image. Hope nobody asks what the transfers mean.",
+              "effects": { "ending": "forbes_emptyPenthouse", "changeStat": { "conscience": -12, "scandal": 15, "policeHeat": 12, "money": 50000 } }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

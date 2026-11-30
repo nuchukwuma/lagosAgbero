@@ -1,0 +1,94 @@
+{
+  "id": "oga_apprentice",
+  "campaign": "ogaApprentice",
+  "world": "computerVillage",
+  "act": 1,
+  "number": 1,
+  "title": "Episode 1 — Oga Master's Apprentice",
+  "description": "Your settlement is withheld and a stock dispute threatens your name; the whole market is watching how you answer.",
+  "startScene": "settlement",
+  "scenes": {
+    "settlement": {
+      "time": "day",
+      "beats": [
+        {
+          "type": "cutscene",
+          "cards": [
+            {
+              "title": "Oga Master's Apprentice",
+              "text": "Computer Village, Ikeja. Your final apprenticeship year is done. Oga has delayed your settlement again, and a missing-stock accusation has your name moving faster than the danfos outside."
+            }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "You have seen fake promises, questionable repairs, and cartels that call unfair prices tradition. You know enough to be useful and not enough to feel safe."
+        },
+        {
+          "type": "choice",
+          "speaker": "player",
+          "text": "How do you answer the accusation?",
+          "options": [
+            {
+              "text": "Ask a trusted union elder to review the records with both sides present.",
+              "effects": { "goto": "publicHearing", "changeStat": { "communityGoodwill": 7, "mentorBond": -3, "scandal": -3 } }
+            },
+            {
+              "text": "Start a rival shop quietly and let the market assume the worst.",
+              "effects": { "goto": "quietCounter", "changeStat": { "money": 7000, "communityGoodwill": -5, "scandal": 5 } }
+            }
+          ]
+        }
+      ]
+    },
+    "publicHearing": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "At the union meeting, nobody gets to shout over the receipts. The missing stock turns out to be a bookkeeping gap Oga hoped would disappear with you."
+        },
+        { "type": "goto", "scene": "marketChoice" }
+      ]
+    },
+    "quietCounter": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "Your first customers come from old contacts. Oga calls it betrayal; a supplier calls it an opportunity. Neither one offers a clean way to prove what happened."
+        },
+        { "type": "goto", "scene": "marketChoice" }
+      ]
+    },
+    "marketChoice": {
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "narrator",
+          "text": "The union asks for your account. Your settlement is still unpaid. You can win a shop by joining the tricks you once hated, or build slowly with buyers who know what they are getting."
+        },
+        {
+          "type": "choice",
+          "speaker": "player",
+          "text": "What kind of master will you become?",
+          "options": [
+            {
+              "text": "Demand a fair settlement in public and start an honest repair stall.",
+              "effects": { "ending": "oga_fairSettlement", "changeStat": { "communityGoodwill": 10, "publicTrust": 8, "scandal": -5 } }
+            },
+            {
+              "text": "Build an independent shop with clear prices and warranties.",
+              "effects": { "ending": "oga_ownName", "changeStat": { "mentorBond": -5, "communityGoodwill": 5, "money": 12000 } }
+            },
+            {
+              "text": "Join the price cartel and make sure nobody can push you around again.",
+              "effects": { "ending": "oga_marketCrown", "changeStat": { "scandal": 12, "communityGoodwill": -10, "money": 30000 } }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

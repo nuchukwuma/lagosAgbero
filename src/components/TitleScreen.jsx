@@ -58,14 +58,18 @@ function DevChapterPicker() {
   )
 }
 
-// The stories you can play, and the ones being written (the upgrade plan, docs/upgrade-plan.md)
-const COMING = [
-  { id: 'portHarcourt', title: 'Creek & Confraternity', who: 'Port Harcourt', tagline: 'Turf, creeks and a confraternity that never forgets a face.' },
-  { id: 'abuja', title: 'The Maitama Mirage', who: 'Abuja big boy', tagline: 'Wire transfers, convoys and a penthouse with too many cameras.' },
-  { id: 'lekki', title: 'The Forbes List Trap', who: 'Lekki tech-bro', tagline: 'A startup on paper, a mansion on credit, and EFCC at the gate.' },
-  { id: 'computerVillage', title: "Oga Master's Apprentice", who: 'Computer Village hustler', tagline: 'Phones, parts and a warehouse that is never on the books.' },
-]
-const WHO = { areaBoy: 'Lagos agbero', grace: 'Village to city', campus: 'Campus exam-runz', politics: 'Ward politics', sugar: 'Hotel madam' }
+const WHO = {
+  areaBoy: 'Lagos agbero',
+  grace: 'Village to city',
+  campus: 'Campus exam-runz',
+  politics: 'Ward politics',
+  sugar: 'Hotel madam',
+  abujaMirage: 'Abuja big boy',
+  creekConfraternity: 'Port Harcourt',
+  forbesTrap: 'Lekki tech founder',
+  ogaApprentice: 'Market apprentice',
+  sortOrCarryover: 'Campus exam syndicate',
+}
 
 export default function TitleScreen({ onNavigate, onContinue }) {
   const hasSave = Boolean(latestSave())
@@ -86,7 +90,7 @@ export default function TitleScreen({ onNavigate, onContinue }) {
       <div className="landing-actions">
         <div className="landing-col">
           <h2 className="landing-h">Story</h2>
-          <p className="landing-blurb">Five stories, 84 chapters. What you do is remembered, and the street talks.</p>
+          <p className="landing-blurb">Ten stories, 89 chapters. What you do is remembered, and the street talks.</p>
           {hasSave && (
             <button className="btn btn-primary btn-lux" onClick={onContinue}>
               Continue
@@ -146,18 +150,13 @@ export default function TitleScreen({ onNavigate, onContinue }) {
               <span>{c.tagline}</span>
             </button>
           ))}
-          {COMING.map((c) => (
-            <div key={c.id} className="arch-card is-coming" aria-disabled="true">
-              <small>{c.who}</small>
-              <strong>{c.title}</strong>
-              <span>{c.tagline}</span>
-              <em>Coming</em>
-            </div>
-          ))}
         </div>
       </section>
 
       <nav className="landing-more">
+        <button className="btn btn-ghost" onClick={() => onNavigate('about')}>
+          Phone setup
+        </button>
         <button className="btn btn-ghost" onClick={() => onNavigate('games')}>
           Games
         </button>

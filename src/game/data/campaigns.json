@@ -499,6 +499,379 @@
         "blessingBond",
         "iviBond"
       ]
+    },
+    {
+      "id": "abujaMirage",
+      "title": "Abuja Big Boy: The Maitama Mirage",
+      "tagline": "A borrowed watch, an expired Wuse rent notice, and one ministry connection: can you build a future without selling a lie?",
+      "hero": {
+        "name": "Tunde",
+        "nickname": "Big Boy",
+        "placeholder": "Tunde",
+        "look": {
+          "body": "mini_male_d",
+          "skin": "#5c3a24",
+          "shirt": "#263b52",
+          "shirt2": "#d8c28c",
+          "trousers": "#262a35",
+          "shoes": "#171717"
+        },
+        "style": "neat",
+        "outfits": [
+          [
+            "mini_male_d",
+            "Borrowed agbada",
+            {}
+          ],
+          [
+            "mini_male_a",
+            "Ministry hopeful",
+            {}
+          ],
+          [
+            "mini_male_e",
+            "Wuse casual",
+            {}
+          ]
+        ],
+        "shirts": [
+          "#263b52",
+          "#d8c28c",
+          "#e7e2d4",
+          "#34533c"
+        ],
+        "styleNote": "A polished look held together by borrowed confidence."
+      },
+      "firstChapter": "abuja_mirage",
+      "world": "maitama",
+      "strict": true,
+      "features": {
+        "energy": false
+      },
+      "startStats": {
+        "money": 12000,
+        "debt": 0,
+        "policeHeat": 5,
+        "publicTrust": 25,
+        "scandal": 0,
+        "godfather": 10
+      },
+      "hud": {
+        "meter": {
+          "stat": "publicTrust",
+          "label": "Public trust",
+          "icon": "people"
+        },
+        "bar": {
+          "stat": "scandal",
+          "label": "Scandal"
+        }
+      },
+      "stats": [
+        "money",
+        "publicTrust",
+        "scandal",
+        "policeHeat",
+        "godfather"
+      ]
+    },
+    {
+      "id": "creekConfraternity",
+      "title": "Port Harcourt Cultist: Creek & Confraternity",
+      "tagline": "No job, a neighborhood to protect, and a brotherhood with a price. The creek keeps every secret badly.",
+      "hero": {
+        "name": "Tamuno",
+        "nickname": "New Blood",
+        "placeholder": "Tamuno",
+        "look": {
+          "body": "mini_male_f",
+          "skin": "#59371f",
+          "shirt": "#42514a",
+          "trousers": "#252a30",
+          "shoes": "#171717"
+        },
+        "style": "rugged",
+        "outfits": [
+          [
+            "mini_male_f",
+            "Creek-side",
+            {}
+          ],
+          [
+            "mini_raider",
+            "Bandana",
+            {}
+          ],
+          [
+            "mini_male_e",
+            "Work clothes",
+            {}
+          ]
+        ],
+        "shirts": [
+          "#42514a",
+          "#37405d",
+          "#8a4b2d",
+          "#302c28"
+        ],
+        "styleNote": "Practical clothes for a long night by the water."
+      },
+      "firstChapter": "creek_confraternity",
+      "world": "phWaterfront",
+      "strict": true,
+      "features": {
+        "energy": false
+      },
+      "startStats": {
+        "money": 1800,
+        "debt": 0,
+        "policeHeat": 8,
+        "cultLoyalty": 0,
+        "rivalCultHatred": 0,
+        "communityGoodwill": 25
+      },
+      "hud": {
+        "meter": {
+          "stat": "communityGoodwill",
+          "label": "Neighbourhood trust",
+          "icon": "people"
+        },
+        "bar": {
+          "stat": "policeHeat",
+          "label": "Heat"
+        }
+      },
+      "stats": [
+        "money",
+        "communityGoodwill",
+        "cultLoyalty",
+        "rivalCultHatred",
+        "policeHeat"
+      ]
+    },
+    {
+      "id": "forbesTrap",
+      "title": "Lekki Tech-Bro: The Forbes List Trap",
+      "tagline": "Your startup is out of runway. A flashy shortcut promises a new life and quietly takes your old one.",
+      "hero": {
+        "name": "Somto",
+        "nickname": "Founder",
+        "placeholder": "Somto",
+        "look": {
+          "body": "mini_male_a",
+          "skin": "#4e2f1d",
+          "shirt": "#416c74",
+          "trousers": "#252f3a",
+          "shoes": "#f2f2ee"
+        },
+        "style": "neat",
+        "outfits": [
+          [
+            "mini_male_a",
+            "Demo day",
+            {}
+          ],
+          [
+            "mini_male_d",
+            "Lekki night out",
+            {}
+          ],
+          [
+            "mini_male_f",
+            "Build mode",
+            {}
+          ]
+        ],
+        "shirts": [
+          "#416c74",
+          "#f2f2ee",
+          "#34495e",
+          "#6c3483"
+        ],
+        "styleNote": "A founder's uniform, with one eye on the bank balance."
+      },
+      "firstChapter": "forbes_trap",
+      "world": "lekki",
+      "strict": true,
+      "features": {
+        "energy": false
+      },
+      "startStats": {
+        "money": 6000,
+        "debt": 0,
+        "policeHeat": 0,
+        "conscience": 58,
+        "publicTrust": 30,
+        "scandal": 0
+      },
+      "hud": {
+        "meter": {
+          "stat": "conscience",
+          "label": "Conscience",
+          "icon": "star"
+        },
+        "bar": {
+          "stat": "policeHeat",
+          "label": "Heat"
+        }
+      },
+      "stats": [
+        "money",
+        "conscience",
+        "publicTrust",
+        "scandal",
+        "policeHeat"
+      ]
+    },
+    {
+      "id": "ogaApprentice",
+      "title": "Onitsha / Computer Village Hustler: Oga Master's Apprentice",
+      "tagline": "Three years in the market, a settlement denied, and a missing-stock accusation. Your name is the only capital you can keep.",
+      "hero": {
+        "name": "Chidi",
+        "nickname": "Apprentice",
+        "placeholder": "Chidi",
+        "look": {
+          "body": "mini_male_e",
+          "skin": "#5c3a24",
+          "shirt": "#a65a31",
+          "trousers": "#3c4651",
+          "shoes": "#28231e"
+        },
+        "style": "rugged",
+        "outfits": [
+          [
+            "mini_male_e",
+            "Market apprentice",
+            {}
+          ],
+          [
+            "mini_male_b",
+            "Delivery day",
+            {}
+          ],
+          [
+            "mini_male_a",
+            "Settlement Sunday",
+            {}
+          ]
+        ],
+        "shirts": [
+          "#a65a31",
+          "#3f6950",
+          "#3c4651",
+          "#d3c7ac"
+        ],
+        "styleNote": "Dust on the sleeves; a plan in the pocket."
+      },
+      "firstChapter": "oga_apprentice",
+      "world": "computerVillage",
+      "strict": true,
+      "features": {
+        "energy": false
+      },
+      "startStats": {
+        "money": 2400,
+        "debt": 0,
+        "publicTrust": 25,
+        "scandal": 0,
+        "mentorBond": 20,
+        "communityGoodwill": 30
+      },
+      "hud": {
+        "meter": {
+          "stat": "communityGoodwill",
+          "label": "Market trust",
+          "icon": "people"
+        },
+        "bar": {
+          "stat": "scandal",
+          "label": "Scandal"
+        }
+      },
+      "stats": [
+        "money",
+        "communityGoodwill",
+        "mentorBond",
+        "publicTrust",
+        "scandal"
+      ]
+    },
+    {
+      "id": "sortOrCarryover",
+      "title": "Campus Exam-Runz & Lecturer Syndicate: Sort or Carryover",
+      "tagline": "Final year, a leaked paper, and a senate inquiry. You can protect students—or let the syndicate write your future.",
+      "hero": {
+        "name": "Kemi",
+        "nickname": "Finalist",
+        "placeholder": "Kemi",
+        "look": {
+          "body": "mini_female_a",
+          "skin": "#6e4329",
+          "shirt": "#6b7a52",
+          "trousers": "#282d37",
+          "shoes": "#252525"
+        },
+        "style": "neat",
+        "outfits": [
+          [
+            "mini_female_a",
+            "Final-year student",
+            {}
+          ],
+          [
+            "mini_female_d",
+            "Presentation day",
+            {}
+          ],
+          [
+            "mini_female_e",
+            "Campus casual",
+            {}
+          ]
+        ],
+        "shirts": [
+          "#6b7a52",
+          "#355c8a",
+          "#f0e9d8",
+          "#813c51"
+        ],
+        "styleNote": "One last semester between you and the rest of your life."
+      },
+      "firstChapter": "sort_or_carryover",
+      "world": "royalCrest",
+      "strict": true,
+      "features": {
+        "energy": false
+      },
+      "startStats": {
+        "money": 3500,
+        "debt": 0,
+        "schoolFees": 0,
+        "cgpa": 3.2,
+        "conscience": 55,
+        "campusRep": 20,
+        "donsHeat": 0
+      },
+      "hud": {
+        "meter": {
+          "stat": "cgpa",
+          "label": "CGPA",
+          "icon": "star"
+        },
+        "bar": {
+          "stat": "donsHeat",
+          "label": "Syndicate heat"
+        }
+      },
+      "stats": [
+        "money",
+        "schoolFees",
+        "cgpa",
+        "conscience",
+        "campusRep",
+        "donsHeat"
+      ]
     }
   ]
 }

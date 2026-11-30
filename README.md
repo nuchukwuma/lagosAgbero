@@ -1,11 +1,12 @@
 # NaijaVice
 
-Three story-driven 3D browser games set in Nigeria. It's built with Vite,
+Ten branching story campaigns set in Nigeria, played in a 3D browser game.
+It's built with Vite,
 React, three.js (@react-three/fiber and drei) and Zustand. It is satire:
 every person, party, cult, brand and drink is made up.
 
 It's a branching narrative game: choices are remembered, characters bring
-them up later, and they decide which endings you can reach. Five stories
+them up later, and they decide which endings you can reach. Ten stories
 share the engine:
 
 - **Area Boy:** a JJC with ₦2,300 becomes the agbero of Iyana-Wahala. 15
@@ -28,10 +29,26 @@ share the engine:
   comes visiting, and a man who wants to send five girls to Italy. Kept
   non-explicit: the story is about the business and the line she will or
   won't cross. 15 chapters, 9 endings.
+- **Abuja Big Boy: The Maitama Mirage:** a borrowed watch, an expired Wuse
+  rent notice, and a ministry connection test whether a big image is worth
+  losing your name. One branching episode, three endings.
+- **Port Harcourt Cultist: Creek & Confraternity:** a jobless graduate is
+  offered protection by a group that calls fear brotherhood. Choose whether
+  to leave, build trust, or let suspicion take over. One episode, three
+  endings.
+- **Lekki Tech-Bro: The Forbes List Trap:** a startup founder faces a
+  high-pressure shortcut and the people its money could hurt. One episode,
+  three endings.
+- **Onitsha / Computer Village Hustler: Oga Master's Apprentice:** an
+  apprenticeship dispute threatens your settlement and reputation. One
+  episode, three endings.
+- **Campus Exam-Runz & Lecturer Syndicate: Sort or Carryover:** a leaked paper
+  and coercive grading pressure trigger a senate inquiry. One episode, three
+  endings.
 
-Every story also has three mini-games of its own (draughts with Professor,
-Ayò at the palm-wine shade, akara frying, Poster War, Whot! with Commander
-Bassey, and ten more): see [docs/minigames.md](docs/minigames.md).
+The game also includes standalone mini-games (draughts with Professor, Ayò at
+the palm-wine shade, akara frying, Poster War, Whot! with Commander Bassey,
+and ten more): see [docs/minigames.md](docs/minigames.md).
 
 Every story also has side quests with its key people (a quest-giver stands in
 the street during free roam); doing them raises your bond and changes later
@@ -59,6 +76,10 @@ The game is one web page that adapts to the device:
   lets it open offline after the first visit (PWA + service worker).
 - **Computer:** WASD / arrows to move, Shift to run, E or Enter to talk or
   act, mouse for menus.
+- **Add a shortcut:** on iPhone/iPad, open the game in Safari, tap Share, then
+**Add to Home Screen** and **Add**. On Android, open it in Chrome, tap ⋮,
+choose **Install app** or **Add to Home screen**, and confirm. The same
+steps are available from the title screen's **Phone setup** link.
 - **Camera (walking around):** the camera button (bottom right, or V) steps
   through the views: Auto (the game picks, and dodges buildings by itself),
   from the other side, the left, the right, the street, above. Drag the

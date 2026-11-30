@@ -23,6 +23,15 @@ describe('Back Gate (3D): the campus at night', () => {
     expect(createMission(layout, { level: 1 }, 1).guards).toHaveLength(6)
   })
 
+  it('counts reaching the open gate from the edge of its approach area as a win', () => {
+    const m = createMission(layout, { level: 0 }, 1)
+    for (const g of m.guards) g.state = 'down'
+    m.open = true
+    stepMission(m, 1 / 30, still(GATE.x + 4.5, GATE.z))
+    expect(m.won).toBe(true)
+    expect(missionResult(m).outcome).toBe('won')
+  })
+
   it('a container blocks a guard’s sight', () => {
     const m = createMission(layout, {}, 1)
     const c = m.cover.find((b) => b.model.startsWith('shippingContainer'))
