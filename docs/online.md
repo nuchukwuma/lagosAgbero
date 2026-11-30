@@ -77,6 +77,21 @@ The game looks for the server in this order: `?server=wss://...` in the
 address bar (remembered on that device), then `VITE_ONLINE_URL` at build time,
 then `ws://<the page's host>:8787`.
 
+## Getting into free roam
+
+- **Single-player:** start a story and follow its opening scenes until the
+  objective says to explore or walk somewhere. Free-roam beats let you explore
+  the story's current city; a yellow marker is a destination, while a TALK
+  objective requires walking up to the named person and pressing TALK.
+- **Shared open world:** choose **Lagos Online** on the title screen. This
+  starts free roam at the motor park, but only when the separate WebSocket
+  server is running and reachable. For local play, run `npm run server` and
+  `npm run dev` in separate terminals, then open the local Vite address. To
+  play from the published HTTPS site, the site owner must host a WebSocket
+  server and configure its `wss://` address as described below.
+- **Play with a friend:** connect both players to the same server. Use the
+  public street, or create a private room and share its four-letter code.
+
 | Variable | Default | Meaning |
 |---|---|---|
 | `PORT` | `8787` | where it listens (hosts usually set this) |

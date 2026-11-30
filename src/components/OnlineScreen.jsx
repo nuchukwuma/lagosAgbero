@@ -146,9 +146,14 @@ export default function OnlineScreen({ onBack }) {
           </button>
           {roomError && <p className="warn">{roomError}</p>}
           {status === 'error' && (
-            <p className="warn">
-              {error} <small>({serverUrl()})</small>
-            </p>
+            <>
+              <p className="warn">
+                {error} <small>({serverUrl()})</small>
+              </p>
+              <p className="muted">
+                Lagos Online needs a separate WebSocket server. For local play, run <code>npm run server</code> and <code>npm run dev</code> in two terminals. A published app needs a hosted <code>wss://</code> server.
+              </p>
+            </>
           )}
           <button
             className="btn"

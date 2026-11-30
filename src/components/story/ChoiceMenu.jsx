@@ -89,7 +89,7 @@ export default function ChoiceMenu({ view, onChoose, onRaise = null }) {
       <div className="choice-options">
         {options.map((opt, i) => (
           <div key={opt.index} className="choice-row">
-            <button className={`choice-btn ${opt.locked ? 'locked' : ''}`} onClick={() => pick(opt)} disabled={opt.locked}>
+            <button type="button" className={`choice-btn ${opt.locked ? 'locked' : ''}`} onClick={() => pick(opt)} disabled={opt.locked}>
               <span className="choice-num">{i + 1}</span>
               <span className="choice-text">
                 {opt.locked && '🔒 '}
@@ -99,7 +99,7 @@ export default function ChoiceMenu({ view, onChoose, onRaise = null }) {
               {opt.cost > 0 && <span className="choice-cost">{formatNaira(opt.cost)}</span>}
             </button>
             {opt.short && onRaise && !timeout && (
-              <button className="btn btn-small choice-raise" onClick={() => onRaise(opt.index)}>
+              <button type="button" className="btn btn-small choice-raise" onClick={() => onRaise(opt.index)}>
                 Go and raise it
               </button>
             )}

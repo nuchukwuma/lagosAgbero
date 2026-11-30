@@ -415,10 +415,12 @@ body,
 .dialogue-box,
 .news-box,
 .choice-panel {
-  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-height: calc(100vh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 /* say it again (when voices are on): bottom corner of the line, beside "tap" */
 .dialogue-replay {
@@ -2636,6 +2638,7 @@ body,
 .hero-screen {
   overflow-y: auto;
   justify-content: safe center;
+  touch-action: pan-y;
 }
 .hero-form {
   display: flex;
