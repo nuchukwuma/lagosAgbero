@@ -10,6 +10,7 @@ import { turnsFor, VARIANTS, initialBoard } from '../src/game/modes/arcade/games
 import { play as ayoPlay, legal as ayoLegal } from '../src/game/modes/arcade/games/ayo.js'
 import { Lobbies, ROOM_LIMIT, normCode } from './lobbies.js'
 import { ensureStats, boardRow, giveProblem, netWorth } from './economy.js'
+import { MAX_VOICE_NOTE_BYTES, isAllowedVoiceNoteMime } from '../src/game/online/voiceNotes.js'
 
 const today = (now) => new Date(now).toISOString().slice(0, 10)
 const clean = (s, n) =>
@@ -92,7 +93,7 @@ export class World {
 
   // ---------------------------------------------------------------- connections
   connect(cid) {
-    this.clients.set(cid, { token: null, id: null, room: '', map: null, x: 0, z: 0, ry: 0, anim: 'idle', lastSay: 0, lastMove: 0 })
+    this.clients.set(cid, { token: null, id: null, room: '', map: null, x: 0, z: 0, ry: 0, anim: 'idle', lastSay: 0, lastVoiceNote: 0, lastMove: 0 })
   }
   disconnect(cid) {
     const c = this.clients.get(cid)
@@ -121,6 +122,7 @@ export class World {
       join: this.join,
       move: this.move,
       say: this.say,
+      voiceNote: this.voiceNote,
       challenge: this.challenge,
       respond: this.respond,
       liveMove: this.liveMove,
@@ -234,6 +236,36 @@ export class World {
     const msg = clean(text, 120).replace(BAD, '***')
     if (!msg) return
     this.toPlace(placeOf(c), { t: 'chat', id: p.id, name: p.name, group: p.group, text: msg, at: t })
+  }
+
+  voiceNote(cid, { target, mime, audio }) {
+    const c = this.clients.get(cid)
+    const p = this.profile(cid)
+    if (!c.map) return this.err(cid, 'Join a street before sending a voice note.')
+    if (!['public', 'room', 'group'].includes(target)) return this.err(cid, 'Choose a valid voice-note audience.')
+    if (!isAllowedVoiceNoteMime(mime)) return this.err(cid, 'This audio format is not supported.')
+    const maxBase64Length = Math.ceil(MAX_VOICE_NOTE_BYTES / 3) * 4
+    if (typeof audio !== 'string' || !audio.length || audio.length > maxBase64Length || audio.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(audio)) {
+      return this.err(cid, 'That voice note is too large or could not be read.')
+    }
+    const bytes = Buffer.from(audio, 'base64')
+    if (bytes.length > MAX_VOICE_NOTE_BYTES || bytes.toString('base64') !== audio) return this.err(cid, 'That voice note is too large or could not be read.')
+
+    if (target === 'public' && c.room) return this.err(cid, 'Leave the private room before sending to the public street.')
+    if (target === 'room' && !c.room) return this.err(cid, 'Create or join a private room first.')
+    if (target === 'group' && !p.group) return this.err(cid, 'Join a group before sending a group voice note.')
+
+    const t = this.now()
+    if (t - c.lastVoiceNote < 2000) return this.err(cid, 'Wait a moment before sending another voice note.')
+    c.lastVoiceNote = t
+    const note = { t: 'voiceNote', id: `vn${this.seq++}`, player: p.id, name: p.name, target, mime, audio, at: t }
+    if (target === 'public') this.toPlace(placeOf(c), note)
+    else if (target === 'room') this.toLobby(c.room, note)
+    else {
+      for (const [otherCid, other] of this.clients) {
+        if (other.token && this.store.players[other.token]?.group === p.group) this.send(otherCid, note)
+      }
+    }
   }
 
   // ---------------------------------------------------------------- challenges

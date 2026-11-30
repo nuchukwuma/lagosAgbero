@@ -3,6 +3,7 @@ import { World, flipMove } from './world.js'
 import { memoryStore } from './store.js'
 import { START_MONEY, DAILY_BONUS, GROUPS, SHOP, PROPERTIES, FURNITURE_SHOP } from '../src/game/online/catalog.js'
 import { turnsFor, VARIANTS, initialBoard } from '../src/game/modes/arcade/games/draughts.js'
+import { MAX_VOICE_NOTE_BYTES } from '../src/game/online/voiceNotes.js'
 
 // a little harness: clients with inboxes
 function setup() {
@@ -39,6 +40,21 @@ describe('Lagos Online: the world', () => {
     // someone in another place doesn't hear it
     const c = W.join('Chi', 'village')
     expect(c.all('chat')).toHaveLength(0)
+  })
+
+  it('relays public street voice notes only to online players on that public map', () => {
+    const a = W.join('Ada')
+    const b = W.join('Bayo')
+    const c = W.join('Chi', 'village')
+    const d = W.join('Dara')
+    d.send({ t: 'createRoom' })
+
+    a.send({ t: 'voiceNote', target: 'public', mime: 'audio/webm;codecs=opus', audio: 'AQIDBA==' })
+
+    expect(a.last('voiceNote')).toMatchObject({ name: 'Ada', target: 'public', audio: 'AQIDBA==' })
+    expect(b.last('voiceNote')).toMatchObject({ name: 'Ada', target: 'public' })
+    expect(c.all('voiceNote')).toHaveLength(0)
+    expect(d.all('voiceNote')).toHaveLength(0)
   })
 
   it('a challenge with a stake: both stakes held, the winner takes the pot, Baba Radio announces it', () => {
@@ -187,6 +203,38 @@ describe('Lagos Online: rooms, sending money, the live board', () => {
     b.send({ t: 'leaveRoom' })
     expect(b.last('lobby').code).toBe(null)
     expect(b.last('room').players.map((p) => p.name)).toEqual(['Chi'])
+  })
+
+  it('relays room and group voice notes to their selected online members only', () => {
+    const a = W.join('Ada')
+    const b = W.join('Bayo')
+    const c = W.join('Chi', 'village')
+    const d = W.join('Dara')
+
+    a.send({ t: 'createRoom' })
+    b.send({ t: 'joinRoom', code: code(a) })
+    b.send({ t: 'voiceNote', target: 'room', mime: 'audio/ogg;codecs=opus', audio: 'AQIDBA==' })
+    expect(a.last('voiceNote')).toMatchObject({ name: 'Bayo', target: 'room' })
+    expect(c.all('voiceNote')).toHaveLength(0)
+    expect(d.all('voiceNote')).toHaveLength(0)
+
+    a.send({ t: 'joinGroup', group: 'sugar' })
+    c.send({ t: 'joinGroup', group: 'sugar' })
+    d.send({ t: 'joinGroup', group: 'fellowship' })
+    a.send({ t: 'voiceNote', target: 'group', mime: 'audio/mp4', audio: 'AQIDBA==' })
+    expect(c.last('voiceNote')).toMatchObject({ name: 'Ada', target: 'group' })
+    expect(b.all('voiceNote').filter((note) => note.target === 'group')).toHaveLength(0)
+    expect(d.all('voiceNote')).toHaveLength(0)
+  })
+
+  it('rejects group voice notes without membership and oversized recordings', () => {
+    const a = W.join('Ada')
+    a.send({ t: 'voiceNote', target: 'group', mime: 'audio/webm;codecs=opus', audio: 'AQIDBA==' })
+    expect(a.last('error').text).toMatch(/Join a group/)
+
+    a.send({ t: 'voiceNote', target: 'public', mime: 'audio/webm;codecs=opus', audio: 'A'.repeat(Math.ceil(MAX_VOICE_NOTE_BYTES / 3) * 4) })
+    expect(a.last('error').text).toMatch(/too large/)
+    expect(a.all('voiceNote')).toHaveLength(0)
   })
 
   it('a wrong code says so', () => {

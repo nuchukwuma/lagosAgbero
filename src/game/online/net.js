@@ -6,6 +6,7 @@
 // the address bar (remembered on this device), or ws://<this host>:8787 when
 // running locally.
 import { create } from 'zustand'
+import { MAX_VOICE_NOTE_HISTORY } from './voiceNotes.js'
 
 const TOKEN_KEY = 'naijavice.onlineToken'
 const SERVER_KEY = 'naijavice.onlineServer'
@@ -17,6 +18,7 @@ export const useOnline = create(() => ({
   map: null,
   players: {}, // id -> { id, name, look, group, x, z, ry, anim, at }
   chat: [], // the last 60 lines here
+  voiceNotes: [],
   invites: [], // challenges waiting for your answer
   match: null, // the match you're playing
   lastEnd: null, // how your last match (or bet) ended
@@ -102,7 +104,7 @@ function onMessage(msg) {
       set({ me: msg.me })
       break
     case 'room':
-      set({ map: msg.map, players: Object.fromEntries(msg.players.map((p) => [p.id, { ...p, at: performance.now() }])), matches: msg.matches || [], chat: [] })
+      set({ map: msg.map, players: Object.fromEntries(msg.players.map((p) => [p.id, { ...p, at: performance.now() }])), matches: msg.matches || [], chat: [], voiceNotes: [] })
       break
     case 'joined':
       set((s) => ({ players: { ...s.players, [msg.player.id]: { ...msg.player, at: performance.now() } } }))
@@ -122,6 +124,9 @@ function onMessage(msg) {
     }
     case 'chat':
       set((s) => ({ chat: [...s.chat, msg].slice(-60) }))
+      break
+    case 'voiceNote':
+      set((s) => ({ voiceNotes: [...s.voiceNotes, msg].slice(-MAX_VOICE_NOTE_HISTORY) }))
       break
     case 'invite':
       set((s) => ({ invites: [...s.invites, msg] }))
@@ -198,12 +203,17 @@ export function disconnect() {
   wanted = null
   if (ws) ws.close()
   ws = null
-  useOnline.setState({ status: 'off', players: {}, map: null, match: null, invites: [], guide: null, nearGiver: null, lobby: null, board: [] })
+  useOnline.setState({ status: 'off', players: {}, map: null, match: null, invites: [], guide: null, nearGiver: null, lobby: null, board: [], voiceNotes: [] })
 }
 
 // the things you can do
 export const joinPlace = (map, x, z) => send({ t: 'join', map, x, z })
 export const say = (text) => send({ t: 'say', text })
+export function sendVoiceNote({ target, mime, audio }) {
+  if (!ws || ws.readyState !== 1) return false
+  ws.send(JSON.stringify({ t: 'voiceNote', target, mime, audio }))
+  return true
+}
 export const challenge = (to, game, stake) => send({ t: 'challenge', to, game, stake })
 export function answerInvite(id, accept) {
   useOnline.setState((s) => ({ invites: s.invites.filter((i) => i.id !== id) }))

@@ -6,6 +6,7 @@ import http from 'http'
 import { WebSocketServer } from 'ws'
 import { World } from './world.js'
 import { fileStore } from './store.js'
+import { MAX_VOICE_NOTE_MESSAGE_BYTES } from '../src/game/online/voiceNotes.js'
 
 const PORT = Number(process.env.PORT) || 8787
 const DATA_FILE = process.env.DATA_FILE || new URL('./data/players.json', import.meta.url).pathname
@@ -24,7 +25,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'content-type': 'text/plain' })
   res.end(`Lagos Online is up. ${sockets.size} connected.\n`)
 })
-const wss = new WebSocketServer({ server, maxPayload: 16 * 1024 })
+const wss = new WebSocketServer({ server, maxPayload: MAX_VOICE_NOTE_MESSAGE_BYTES })
 let next = 1
 wss.on('connection', (ws, req) => {
   if (ORIGINS.length && !ORIGINS.includes(req.headers.origin)) return ws.close(1008, 'origin not allowed')

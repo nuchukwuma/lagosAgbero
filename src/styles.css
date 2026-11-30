@@ -4241,6 +4241,47 @@ svg .is-chase { fill: #e53935; stroke: #fff; stroke-width: 0.6; animation: map-p
   flex: 1;
   min-width: 0;
 }
+.ol-voice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(242, 195, 0, 0.25);
+  border-radius: 10px;
+  background: rgba(18, 13, 5, 0.75);
+}
+.ol-voice-target {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ol-voice-target select {
+  width: 100%;
+  background: #120d05;
+  color: var(--ink);
+  border: 1px solid rgba(242, 195, 0, 0.4);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.ol-voice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ol-voice-note {
+  color: var(--muted);
+  line-height: 1.35;
+}
+.ol-voice-playback {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(242, 195, 0, 0.2);
+}
+.ol-voice-playback audio {
+  width: 100%;
+}
 .ol-board {
   margin: 0;
   padding-left: 22px;

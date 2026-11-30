@@ -49,6 +49,7 @@ export default function OnlineScreen({ onBack }) {
   const [shirt, setShirt] = useState(saved.shirt || SHIRTS[1])
   const [body, setBody] = useState(saved.body || OUTFITS[0][0])
   const [going, setGoing] = useState(false)
+  const [nameError, setNameError] = useState(null)
   // a private room: made here, or joined with a code (from the landing page or an invite link)
   const intent = useRoomIntent((s) => s.intent)
   const [codeInput, setCodeInput] = useState(intent?.code || '')
@@ -112,7 +113,11 @@ export default function OnlineScreen({ onBack }) {
           className="menu"
           onSubmit={(e) => {
             e.preventDefault()
-            if (clean.length < 2) return
+            if (clean.length < 2) {
+              setNameError('Enter a street name with at least 2 characters.')
+              return
+            }
+            setNameError(null)
             remember(NAME_KEY, clean)
             remember(LOOK_KEY, { skin, shirt, body })
             setRoomError(null)
@@ -120,7 +125,21 @@ export default function OnlineScreen({ onBack }) {
             connect({ name: clean, look, room: intent })
           }}
         >
-          <input className="text-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your street name" maxLength={16} autoFocus aria-label="Your street name" />
+          <input
+            className="text-input"
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value)
+              if (e.target.value.trim().length >= 2) setNameError(null)
+            }}
+            placeholder="Your street name"
+            maxLength={16}
+            autoFocus
+            aria-label="Your street name"
+            aria-invalid={Boolean(nameError)}
+            aria-describedby={nameError ? 'online-name-error' : undefined}
+          />
+          {nameError && <p id="online-name-error" className="warn" role="alert">{nameError}</p>}
           <div className="swatch-row" role="radiogroup" aria-label="Skin tone">
             <span>Skin</span>
             {SKIN_TONES.map((c) => (
@@ -141,7 +160,7 @@ export default function OnlineScreen({ onBack }) {
               <button type="button" key={c} className={`swatch ${shirt === c ? 'on' : ''}`} style={{ background: c }} onClick={() => setShirt(c)} aria-label={`Shirt ${c}`} aria-pressed={shirt === c} />
             ))}
           </div>
-          <button className="btn btn-primary" type="submit" disabled={clean.length < 2 || (going && status === 'connecting')}>
+          <button className="btn btn-primary" type="submit" disabled={going && status === 'connecting'}>
             {going && status === 'connecting' ? 'Connecting…' : 'Go online'}
           </button>
           {roomError && <p className="warn">{roomError}</p>}

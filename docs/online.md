@@ -12,7 +12,13 @@ Iyana-Wahala's motor park.
   motor park, the village junction and the campus gate). The story's own
   activities in each place still work and count for quests.
 - **People here.** Everyone in the same place sees everyone else walk about,
-  with their name and group over their head. Chat goes to the place you're in.
+  with their name and group over their head. Text chat goes to the place you're
+  in.
+- **Voice notes.** Record up to 15 seconds and send to the public street on
+  your map, everyone in your private room, or your in-game group. Recipients
+  must be online; notes are relayed live and are not saved. Allow microphone
+  access in a supported browser on localhost or HTTPS. Live voice calls are
+  not included.
 - **Challenges.** Challenge anybody here, with or without a stake.
   - *Draughts* and *Ayò* are played live, turn by turn; the server checks every
     move, so nobody can cheat. Leaving or giving up loses the game (a dropped

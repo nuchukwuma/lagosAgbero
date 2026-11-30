@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { useGameStore } from '../../game/store/gameStore.js'
 import { formatNaira } from '../../game/narrative/stats.js'
 import characters from '../../game/data/characters.json'
-import { useOnline, say, challenge, answerInvite, bet, joinGroup, leaveGroup, claimQuest, buy, askLeaders, clearEnd, dismissToast, createRoom, joinRoom, leaveRoom, give, askBoard, buyProperty, furnish, unfurnish, visit } from '../../game/online/net.js'
+import { useOnline, say, sendVoiceNote, challenge, answerInvite, bet, joinGroup, leaveGroup, claimQuest, buy, askLeaders, clearEnd, dismissToast, createRoom, joinRoom, leaveRoom, give, askBoard, buyProperty, furnish, unfurnish, visit } from '../../game/online/net.js'
 import { whatsappLink, shareRoom, copyRoomLink } from '../../game/online/invite.js'
 import { openShareCard } from '../share/shareCard.js'
 import { useInterior } from '../../game/world/interiors/interiorStore.js'
 import { playerState } from '../../game/world/worldState.js'
 import { MODELS } from '../../assets/assetManifest.js'
 import { DUEL_GAMES, GROUPS, QUESTS, SHOP, MAPS, MAX_STAKE, QUEST_GIVERS, giverState, PROPERTIES, FURNITURE_SHOP, MAX_FURNITURE } from '../../game/online/catalog.js'
+import { MAX_VOICE_NOTE_BYTES, MAX_VOICE_NOTE_DURATION_MS, VOICE_NOTE_MIME_TYPES } from '../../game/online/voiceNotes.js'
 
 // Lagos Online, on top of the street: who you are and what you have, the
 // people here, chat, challenges and bets, groups, quests, the shop and the
@@ -143,13 +144,204 @@ function People({ me }) {
   )
 }
 
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onerror = () => reject(reader.error || new Error('The recording could not be read.'))
+    reader.onload = () => {
+      const result = String(reader.result || '')
+      const comma = result.indexOf(',')
+      if (comma < 0) reject(new Error('The recording could not be encoded.'))
+      else resolve(result.slice(comma + 1))
+    }
+    reader.readAsDataURL(blob)
+  })
+}
+
+function VoiceNotes({ me, lobby }) {
+  const status = useOnline((s) => s.status)
+  const map = useOnline((s) => s.map)
+  const notes = useOnline((s) => s.voiceNotes)
+  const lobbyCode = lobby?.code
+  const [target, setTarget] = useState(lobby ? 'room' : 'public')
+  const [recording, setRecording] = useState(false)
+  const [remaining, setRemaining] = useState(MAX_VOICE_NOTE_DURATION_MS / 1000)
+  const [preparing, setPreparing] = useState(false)
+  const [requesting, setRequesting] = useState(false)
+  const [error, setError] = useState(null)
+  const recorderRef = useRef(null)
+  const streamRef = useRef(null)
+  const timeoutRef = useRef(null)
+  const tickerRef = useRef(null)
+  const discardRef = useRef(false)
+  const startedAtRef = useRef(0)
+  const mountedRef = useRef(true)
+
+  useEffect(() => {
+    setTarget(lobbyCode ? 'room' : 'public')
+  }, [lobbyCode])
+
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+      discardRef.current = true
+      clearTimeout(timeoutRef.current)
+      clearInterval(tickerRef.current)
+      if (recorderRef.current?.state === 'recording') recorderRef.current.stop()
+      streamRef.current?.getTracks().forEach((track) => track.stop())
+    }
+  }, [])
+
+  const stopRecording = () => {
+    if (recorderRef.current?.state === 'recording') recorderRef.current.stop()
+  }
+
+  const discardRecording = () => {
+    discardRef.current = true
+    clearTimeout(timeoutRef.current)
+    clearInterval(tickerRef.current)
+    if (recorderRef.current?.state === 'recording') recorderRef.current.stop()
+    else {
+      streamRef.current?.getTracks().forEach((track) => track.stop())
+      streamRef.current = null
+      setRecording(false)
+    }
+  }
+
+  const startRecording = async () => {
+    setError(null)
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setError('Voice recording needs a supported browser and microphone permission. Open the game on localhost or HTTPS.')
+      return
+    }
+
+    let stream
+    setRequesting(true)
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      if (!mountedRef.current) {
+        stream.getTracks().forEach((track) => track.stop())
+        return
+      }
+      streamRef.current = stream
+      const mimeType = VOICE_NOTE_MIME_TYPES.find((type) => MediaRecorder.isTypeSupported(type))
+      if (!mimeType) throw new Error('This browser does not support a compatible voice-note format.')
+      const recorder = new MediaRecorder(stream, { mimeType, audioBitsPerSecond: 48_000 })
+      const chunks = []
+      recorderRef.current = recorder
+      discardRef.current = false
+      recorder.ondataavailable = (event) => {
+        if (event.data.size) chunks.push(event.data)
+      }
+      recorder.onerror = (event) => {
+        discardRef.current = true
+        if (mountedRef.current) setError(`Recording failed${event.error?.message ? `: ${event.error.message}` : '.'}`)
+      }
+      recorder.onstop = async () => {
+        clearTimeout(timeoutRef.current)
+        clearInterval(tickerRef.current)
+        streamRef.current?.getTracks().forEach((track) => track.stop())
+        streamRef.current = null
+        recorderRef.current = null
+        if (mountedRef.current) setRecording(false)
+        if (discardRef.current) {
+          discardRef.current = false
+          return
+        }
+
+        const blob = new Blob(chunks, { type: recorder.mimeType || mimeType })
+        if (!blob.size) {
+          setError('No audio was captured. Check the microphone and try again.')
+          return
+        }
+        if (blob.size > MAX_VOICE_NOTE_BYTES) {
+          setError('That recording is too large to send. Try a shorter note.')
+          return
+        }
+        if (mountedRef.current) setPreparing(true)
+        try {
+          const audio = await blobToBase64(blob)
+          if (!sendVoiceNote({ target, mime: blob.type || mimeType, audio }) && mountedRef.current) setError('You are disconnected. Rejoin the street and try again.')
+        } catch (e) {
+          if (mountedRef.current) setError(e.message || 'The recording could not be sent.')
+        } finally {
+          if (mountedRef.current) setPreparing(false)
+        }
+      }
+
+      recorder.start()
+      startedAtRef.current = performance.now()
+      setRemaining(MAX_VOICE_NOTE_DURATION_MS / 1000)
+      setRecording(true)
+      tickerRef.current = setInterval(() => {
+        const elapsed = performance.now() - startedAtRef.current
+        setRemaining(Math.max(0, Math.ceil((MAX_VOICE_NOTE_DURATION_MS - elapsed) / 1000)))
+      }, 250)
+      timeoutRef.current = setTimeout(() => {
+        if (recorder.state === 'recording') recorder.stop()
+      }, MAX_VOICE_NOTE_DURATION_MS)
+    } catch (e) {
+      stream?.getTracks().forEach((track) => track.stop())
+      streamRef.current = null
+      recorderRef.current = null
+      if (mountedRef.current) setError(e.name === 'NotAllowedError' ? 'Microphone access was denied. Allow microphone access, then try again.' : e.message || 'Could not start recording.')
+    } finally {
+      if (mountedRef.current) setRequesting(false)
+    }
+  }
+
+  const targetOptions = [
+    ...(lobby ? [{ id: 'room', label: `Private room ${lobby.code}` }] : [{ id: 'public', label: `Public street${MAPS[map] ? ` · ${MAPS[map].name}` : ''}` }]),
+    ...(me.group ? [{ id: 'group', label: `Group · ${GROUPS[me.group]?.name || me.group}` }] : []),
+  ]
+
+  return (
+    <div className="ol-voice">
+      <label className="ol-voice-target">
+        Send voice note to
+        <select value={target} onChange={(e) => setTarget(e.target.value)} disabled={recording || preparing || requesting}>
+          {targetOptions.map((option) => (
+            <option key={option.id} value={option.id}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="ol-voice-actions">
+        <button className="btn btn-small btn-primary" type="button" disabled={status !== 'online' || preparing || requesting} onClick={recording ? stopRecording : startRecording}>
+          {recording ? `Stop & send · ${remaining}s` : requesting ? 'Requesting microphone…' : preparing ? 'Preparing…' : 'Record voice note'}
+        </button>
+        {recording && (
+          <button className="btn btn-small" type="button" onClick={discardRecording}>
+            Discard
+          </button>
+        )}
+      </div>
+      <small className="ol-voice-note">Up to 15 seconds. Only people online in the selected channel receive it.</small>
+      {!me.group && <small className="ol-voice-note">Join a group in the Groups tab to send group voice notes.</small>}
+      {error && <p className="warn" role="alert">{error}</p>}
+      {notes.map((note) => (
+        <div className="ol-voice-playback" key={note.id}>
+          <strong>{note.name} · voice note</strong>
+          <audio controls preload="none" src={`data:${note.mime};base64,${note.audio}`} />
+          <small>{note.target === 'group' ? 'Group' : note.target === 'room' ? 'Private room' : 'Public street'}</small>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function Chat() {
   const chat = useOnline((s) => s.chat)
+  const voiceNotes = useOnline((s) => s.voiceNotes)
+  const me = useOnline((s) => s.me)
+  const lobby = useOnline((s) => s.lobby)
   const [text, setText] = useState('')
   const end = useRef()
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
-  }, [chat.length])
+  }, [chat.length, voiceNotes.length])
   return (
     <div className="ol-chat">
       <div className="ol-chat-log">
@@ -161,6 +353,7 @@ function Chat() {
         ))}
         <div ref={end} />
       </div>
+      {me && <VoiceNotes me={me} lobby={lobby} />}
       <form
         className="ol-chat-say"
         onSubmit={(e) => {
