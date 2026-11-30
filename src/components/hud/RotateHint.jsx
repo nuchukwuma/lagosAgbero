@@ -27,7 +27,7 @@ export default function RotateHint({ want }) {
         <span />
       </div>
       <h2>{sideways ? 'Turn your phone sideways' : 'Hold your phone upright'}</h2>
-      <p className="muted">SeeGBese plays best {sideways ? 'in landscape' : 'in portrait'}. You can change this any time in Settings.</p>
+      <p className="muted">SeeGbese plays best {sideways ? 'in landscape' : 'in portrait'}. You can change this any time in Settings.</p>
       <button className="btn" onClick={() => update({ orientation: 'auto' })}>
         Play {sideways ? 'upright' : 'sideways'} instead
       </button>

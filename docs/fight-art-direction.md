@@ -4,7 +4,7 @@ The look of the 2D street fights (`src/game/modes/fight/`). Written in the
 Claude Code Game Studios art-direction form so new fighters, places and
 effects stay in one style. The character design follows a small free pixel
 pack the project owner chose ("thicc n juicy"): it is recreated in code, not
-copied, and dressed as SeeGBese's own cast.
+copied, and dressed as SeeGbese's own cast.
 
 **Mood.** A noisy, funny scrap in a real place: the bus stop, under the
 bridge, the village square, the hostel. Cute and snappy rather than gory;

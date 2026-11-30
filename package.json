@@ -1,7 +1,7 @@
 {
   "name": "naijavice",
   "version": "1.0.0",
-  "description": "SeeGBese: story adventures and mini-games set in Nigeria",
+  "description": "SeeGbese: story adventures and mini-games set in Nigeria",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",

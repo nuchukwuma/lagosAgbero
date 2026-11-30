@@ -5,7 +5,7 @@ export default function AboutScreen({ onBack }) {
     <div className="screen about-screen">
       <h2>About</h2>
       <div className="about-card">
-        <h3>Add SeeGBese to your phone</h3>
+        <h3>Add SeeGbese to your phone</h3>
         <p>Open the game website in your browser first. It works best when added from a secure connection (https).</p>
         <h4>iPhone or iPad</h4>
         <ol>
@@ -24,7 +24,7 @@ export default function AboutScreen({ onBack }) {
         <p className="muted">If you do not see the install option, update the browser and reload the game website.</p>
         <h3>This is satire</h3>
         <p>
-          SeeGBese is a satire about hustling in Nigeria across stories set in
+          SeeGbese is a satire about hustling in Nigeria across stories set in
           Lagos, Abuja, Port Harcourt, Onitsha and university campuses. Every
           person, politician, party, cult, brand, agency and
           drink in this game is made up. Any resemblance to real people or organisations is a coincidence, or

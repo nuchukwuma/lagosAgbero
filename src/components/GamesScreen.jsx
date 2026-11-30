@@ -162,7 +162,7 @@ export default function GamesScreen({ onBack }) {
             <span aria-hidden="true">←</span> Home
           </button>
           <div className="arcade-page-title">
-            <span className="arcade-eyebrow">SeeGBese</span>
+            <span className="arcade-eyebrow">SeeGbese</span>
             <h1>Play Arcade</h1>
           </div>
         </div>

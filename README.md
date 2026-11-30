@@ -1,4 +1,4 @@
-# SeeGBese
+# SeeGbese
 
 Ten branching story campaigns set in Nigeria, played in a 3D browser game.
 It's built with Vite,

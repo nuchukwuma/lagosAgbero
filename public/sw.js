@@ -1,4 +1,4 @@
-// SeeGBese service worker: lets the game open offline after one visit.
+// SeeGbese service worker: lets the game open offline after one visit.
 // - page + code: network first, cached copy when offline
 // - models, textures, animation clips (.../assets/...): cache first (they rarely change)
 // Works at a site's root or under a sub-folder (GitHub Pages).
