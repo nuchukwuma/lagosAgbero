@@ -65,6 +65,23 @@ export function earthTexture() {
   })
 }
 
+/** A green, lightly varied grass texture for the ground beside the road. */
+export function grassTexture() {
+  return once('grass', () => {
+    const [c, g] = canvas(256)
+    const r = rng(18)
+    g.fillStyle = '#79a94f'
+    g.fillRect(0, 0, 256, 256)
+    for (let i = 0; i < 3400; i++) {
+      const shade = Math.floor(r() * 55)
+      const green = 92 + shade
+      g.fillStyle = `rgba(${35 + Math.floor(shade * 0.45)},${green},${30 + Math.floor(shade * 0.3)},${0.18 + r() * 0.45})`
+      g.fillRect(r() * 256, r() * 256, 1 + r() * 2, 2 + r() * 4)
+    }
+    return finish(c)
+  })
+}
+
 /** Interlocking pavers / cracked concrete slabs. */
 export function paverTexture() {
   return once('paver', () => {

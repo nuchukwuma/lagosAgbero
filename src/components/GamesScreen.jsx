@@ -9,6 +9,7 @@ import { useGameStore } from '../game/store/gameStore.js'
 // score; practice makes each one a little harder.
 import { bestScore, fightRecord } from '../game/systems/records.js'
 import { bestDistance } from '../game/modes/runner/runnerStore.js'
+import Icon from './Icon.jsx'
 
 const LEVELS = [
   ['Easy', 0.1],
@@ -21,45 +22,45 @@ const FIGHTERS = ['kpakpa', 'scatter', 'thug', 'passenger', 'angryDriver', 'cond
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
 
 const ACTION = [
-  { id: 'runner', mode: 'runner', label: 'Endless Runner', blurb: 'Run from the Task Force as far as you can', params: () => ({ chaser: 'taskForce', endless: true, difficulty: 1 }), best: () => (bestDistance() ? `${bestDistance()} m` : null) },
-  { id: 'escape', mode: 'escape', label: 'Rooftop Escape', blurb: 'Platformer: jump, roll, fight, get away', params: () => ({ metres: 700, difficulty: 1, to: 'the Motor Park' }) },
-  { id: 'fight', mode: 'fight', label: 'Street Fight', blurb: 'A new opponent every time', params: () => ({ opponent: pick(FIGHTERS), difficulty: 1 }), best: () => (fightRecord().won ? `${fightRecord().won} won` : null) },
-  { id: 'dance', mode: 'dance', label: 'Dance Battle', blurb: 'Hit the arrows on the beat', params: () => ({ name: pick(['Sweet Mother', 'DJ Jollof', 'Shaku Queen', 'Azonto Kid']), prize: 5000 }) },
-  { id: 'wireSprint', mode: 'wireSprint', label: 'Beat-the-Bet Wire Sprint', blurb: '3D race across Wuse: three drops before the bet closes', params: () => ({}) },
-  { id: 'turfBrawl', mode: 'turfBrawl', label: 'Turf Flag Brawl', blurb: '3D: three flags on a creek yard; shove their crew into the water', params: () => ({ seed: Math.floor(Math.random() * 1000) }) },
-  { id: 'creekRun', mode: 'creekRun', label: 'Creek Skiff Run', blurb: '3D: a speedboat down the Port Harcourt creeks, rivals behind', params: () => ({ seed: Math.floor(Math.random() * 1000) }) },
-  { id: 'customsBreakout', mode: 'customsBreakout', label: 'Customs Checkpoint Breakout', blurb: '3D: a container truck through the customs lines', params: () => ({ seed: Math.floor(Math.random() * 1000) }) },
-  { id: 'cartDash', mode: 'cartDash', label: 'Market Cart Dash', blurb: '3D: push the loaded cart through the market, keep the crates', params: () => ({ seed: Math.floor(Math.random() * 1000) }) },
-  { id: 'convoyEscort', mode: 'convoyEscort', label: 'Convoy Escort', blurb: '3D: ram the blockers off the road before the convoy gets there', params: () => ({ seed: Math.floor(Math.random() * 1000) }) },
-  { id: 'penthouseRaid', mode: 'penthouseRaid', label: 'Penthouse Raid', blurb: '3D: crack a Maitama safe past guards and cameras', params: () => ({}) },
-  { id: 'warehouseHeist', mode: 'warehouseHeist', label: 'Warehouse Stock Heist', blurb: '3D: container aisles, night watchmen, the loading dock', params: () => ({}) },
-  { id: 'examSneak', mode: 'examSneak', label: 'Exam-Hall Sneak', blurb: '3D: never move in an invigilator’s sightline', params: () => ({}) },
-  { id: 'droneDodge', mode: 'droneDodge', label: 'Estate Gate & Drone Dodge', blurb: '3D: into a Lekki estate past the gate, security and drones', params: () => ({}) },
-  { id: 'serverBreak', mode: 'serverBreak', label: 'Server-Room Breakers', blurb: '3D: breakers and drives before the lockdown', params: () => ({}) },
-  { id: 'hostelDash', mode: 'hostelDash', label: 'Midnight Hostel Dash', blurb: '3D: across campus to your bunk before roll call', params: () => ({}) },
-  { id: 'paperRelay', mode: 'paperRelay', label: 'Paper-Drop Relay', blurb: '3D: three sealed packets, three drop zones, one bell', params: () => ({}) },
-  { id: 'shrineHeist', mode: 'shrineHeist', label: 'Steal Untouched', blurb: '3D stealth: take a rival shrine’s regalia, unseen', params: () => ({}) },
-  { id: 'raidEscape', mode: 'raidEscape', label: 'EFCC Raid Escape', blurb: '3D: grab the drive, the laptop and the cash, out the back', params: () => ({}) },
-  { id: 'sneak3d', mode: 'sneak', label: 'Back Gate', blurb: '3D stealth: out of campus before dawn', params: () => ({}) },
-  { id: 'drive', mode: 'drive', label: 'Danfo Drive', blurb: 'Load passengers, mind the fuel and the checkpoint', params: () => ({ length: 1600, stops: 3, fuel: 60, checkpoints: 1, slogan: 'NO TELLING' }) },
+  { id: 'runner', mode: 'runner', label: 'Endless Runner', blurb: 'Run from the Task Force as far as you can', icon: 'run', params: () => ({ chaser: 'taskForce', endless: true, difficulty: 1 }), best: () => (bestDistance() ? `${bestDistance()} m` : null) },
+  { id: 'escape', mode: 'escape', label: 'Rooftop Escape', blurb: 'Platformer: jump, roll, fight, get away', icon: 'dodge', params: () => ({ metres: 700, difficulty: 1, to: 'the Motor Park' }) },
+  { id: 'fight', mode: 'fight', label: 'Street Fight', blurb: 'A new opponent every time', icon: 'fist', params: () => ({ opponent: pick(FIGHTERS), difficulty: 1 }), best: () => (fightRecord().won ? `${fightRecord().won} won` : null) },
+  { id: 'dance', mode: 'dance', label: 'Dance Battle', blurb: 'Hit the arrows on the beat', icon: 'music', params: () => ({ name: pick(['Sweet Mother', 'DJ Jollof', 'Shaku Queen', 'Azonto Kid']), prize: 5000 }) },
+  { id: 'wireSprint', mode: 'wireSprint', label: 'Beat-the-Bet Wire Sprint', blurb: '3D race across Wuse: three drops before the bet closes', icon: 'wheel', params: () => ({}) },
+  { id: 'turfBrawl', mode: 'turfBrawl', label: 'Turf Flag Brawl', blurb: '3D: three flags on a creek yard; shove their crew into the water', icon: 'shield', params: () => ({ seed: Math.floor(Math.random() * 1000) }) },
+  { id: 'creekRun', mode: 'creekRun', label: 'Creek Skiff Run', blurb: '3D: a speedboat down the Port Harcourt creeks, rivals behind', icon: 'map', params: () => ({ seed: Math.floor(Math.random() * 1000) }) },
+  { id: 'customsBreakout', mode: 'customsBreakout', label: 'Customs Checkpoint Breakout', blurb: '3D: a container truck through the customs lines', icon: 'bus', params: () => ({ seed: Math.floor(Math.random() * 1000) }) },
+  { id: 'cartDash', mode: 'cartDash', label: 'Market Cart Dash', blurb: '3D: push the loaded cart through the market, keep the crates', icon: 'buy', params: () => ({ seed: Math.floor(Math.random() * 1000) }) },
+  { id: 'convoyEscort', mode: 'convoyEscort', label: 'Convoy Escort', blurb: '3D: ram the blockers off the road before the convoy gets there', icon: 'bus', params: () => ({ seed: Math.floor(Math.random() * 1000) }) },
+  { id: 'penthouseRaid', mode: 'penthouseRaid', label: 'Penthouse Raid', blurb: '3D: crack a Maitama safe past guards and cameras', icon: 'camera', params: () => ({}) },
+  { id: 'warehouseHeist', mode: 'warehouseHeist', label: 'Warehouse Stock Heist', blurb: '3D: container aisles, night watchmen, the loading dock', icon: 'hand', params: () => ({}) },
+  { id: 'examSneak', mode: 'examSneak', label: 'Exam-Hall Sneak', blurb: '3D: never move in an invigilator’s sightline', icon: 'map', params: () => ({}) },
+  { id: 'droneDodge', mode: 'droneDodge', label: 'Estate Gate & Drone Dodge', blurb: '3D: into a Lekki estate past the gate, security and drones', icon: 'bolt', params: () => ({}) },
+  { id: 'serverBreak', mode: 'serverBreak', label: 'Server-Room Breakers', blurb: '3D: breakers and drives before the lockdown', icon: 'bolt', params: () => ({}) },
+  { id: 'hostelDash', mode: 'hostelDash', label: 'Midnight Hostel Dash', blurb: '3D: across campus to your bunk before roll call', icon: 'door', params: () => ({}) },
+  { id: 'paperRelay', mode: 'paperRelay', label: 'Paper-Drop Relay', blurb: '3D: three sealed packets, three drop zones, one bell', icon: 'people', params: () => ({}) },
+  { id: 'shrineHeist', mode: 'shrineHeist', label: 'Steal Untouched', blurb: '3D stealth: take a rival shrine’s regalia, unseen', icon: 'star', params: () => ({}) },
+  { id: 'raidEscape', mode: 'raidEscape', label: 'EFCC Raid Escape', blurb: '3D: grab the drive, the laptop and the cash, out the back', icon: 'run', params: () => ({}) },
+  { id: 'sneak3d', mode: 'sneak', label: 'Back Gate', blurb: '3D stealth: out of campus before dawn', icon: 'door', params: () => ({}) },
+  { id: 'drive', mode: 'drive', label: 'Danfo Drive', blurb: 'Load passengers, mind the fuel and the checkpoint', icon: 'bus', params: () => ({ length: 1600, stops: 3, fuel: 60, checkpoints: 1, slogan: 'NO TELLING' }) },
 ]
 const BOARD = [
-  { id: 'draughts', label: 'Draughts', blurb: 'International rules, 10×10' },
-  { id: 'ayo', label: 'Ayò', blurb: 'Sow, capture twos and threes' },
-  { id: 'whot', label: 'Whot!', blurb: 'Match shape or number' },
+  { id: 'draughts', label: 'Draughts', blurb: 'International rules, 10×10', icon: 'map' },
+  { id: 'ayo', label: 'Ayò', blurb: 'Sow, capture twos and threes', icon: 'people' },
+  { id: 'whot', label: 'Whot!', blurb: 'Match shape or number', icon: 'star' },
 ]
 const ARCADE = [
-  { id: 'traffic', label: 'Go-Slow' },
-  { id: 'change', label: 'Exact Change' },
-  { id: 'palmClimb', label: 'Palm Climb' },
-  { id: 'fakeParts', label: 'Original or Fake?' },
-  { id: 'akara', label: 'Akara Fry' },
-  { id: 'penalty', label: 'Penalty Shoot-out' },
-  { id: 'posters', label: 'Poster War' },
-  { id: 'ballots', label: 'Count the Votes' },
-  { id: 'riceQueue', label: 'Rice Day' },
-  { id: 'pepperSoup', label: 'Pepper Soup Kitchen' },
-  { id: 'barRush', label: 'Bar Rush' },
+  { id: 'traffic', label: 'Go-Slow', blurb: 'Weave through Lagos traffic.', icon: 'bus' },
+  { id: 'change', label: 'Exact Change', blurb: 'Give each passenger the right change.', icon: 'naira' },
+  { id: 'palmClimb', label: 'Palm Climb', blurb: 'Climb high and dodge the falling coconuts.', icon: 'up' },
+  { id: 'fakeParts', label: 'Original or Fake?', blurb: 'Spot the genuine spare parts.', icon: 'wheel' },
+  { id: 'akara', label: 'Akara Fry', blurb: 'Fry and serve akara before the queue grows.', icon: 'buy' },
+  { id: 'penalty', label: 'Penalty Shoot-out', blurb: 'Read the keeper and score.', icon: 'star' },
+  { id: 'posters', label: 'Poster War', blurb: 'Put up your posters before the rival does.', icon: 'map' },
+  { id: 'ballots', label: 'Count the Votes', blurb: 'Count every ballot carefully.', icon: 'people' },
+  { id: 'riceQueue', label: 'Rice Day', blurb: 'Keep the food queue moving.', icon: 'hand' },
+  { id: 'pepperSoup', label: 'Pepper Soup Kitchen', blurb: 'Cook each bowl to order.', icon: 'buy' },
+  { id: 'barRush', label: 'Bar Rush', blurb: 'Serve the bar before the customers leave.', icon: 'fuel' },
 ]
 
 // developers can still try the story events on their own
@@ -75,12 +76,15 @@ const STORY_EVENTS = [
   { mode: 'initiation', label: 'Initiation questions', params: { questions: ['knocks', 'money', 'hyena', 'form', 'boss'], seconds: 12 } },
 ]
 
-function GameCard({ label, blurb, best, onPlay }) {
+function GameCard({ label, blurb, best, icon = 'star', onPlay }) {
   return (
     <button className="btn games-btn" onClick={onPlay}>
-      <strong>{label}</strong>
-      {blurb && <small>{blurb}</small>}
-      {best && <em className="games-best">Best: {best}</em>}
+      <span className="games-picture"><Icon name={icon} size={32} /></span>
+      <span className="games-copy">
+        <strong>{label}</strong>
+        {blurb && <small>{blurb}</small>}
+        {best && <em className="games-best">Best: {best}</em>}
+      </span>
     </button>
   )
 }
@@ -112,19 +116,19 @@ export default function GamesScreen({ onBack }) {
         <section className="games-group">
           <h3>Action</h3>
           {ACTION.map((g) => (
-            <GameCard key={g.id} label={g.label} blurb={g.blurb} best={g.best ? g.best() : arcadeBest(g.id)} onPlay={() => play(g.mode, g.label, g.params())} />
+            <GameCard key={g.id} label={g.label} blurb={g.blurb} icon={g.icon} best={g.best ? g.best() : arcadeBest(g.id)} onPlay={() => play(g.mode, g.label, g.params())} />
           ))}
         </section>
         <section className="games-group">
           <h3>Board &amp; card</h3>
           {BOARD.map((g) => (
-            <GameCard key={g.id} label={g.label} blurb={g.blurb} best={arcadeBest(g.id)} onPlay={() => play(g.id, g.label)} />
+            <GameCard key={g.id} label={g.label} blurb={g.blurb} icon={g.icon} best={arcadeBest(g.id)} onPlay={() => play(g.id, g.label)} />
           ))}
         </section>
         <section className="games-group">
           <h3>Arcade</h3>
           {ARCADE.map((g) => (
-            <GameCard key={g.id} label={g.label} best={arcadeBest(g.id)} onPlay={() => play(g.id, g.label)} />
+            <GameCard key={g.id} label={g.label} blurb={g.blurb} icon={g.icon} best={arcadeBest(g.id)} onPlay={() => play(g.id, g.label)} />
           ))}
         </section>
         {dev && (

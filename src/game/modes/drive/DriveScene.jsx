@@ -10,7 +10,7 @@ import { BusShelter } from '../../world/StreetBits.jsx'
 import { generateFill } from '../../world/cityFill.js'
 import { buildStaticBatches } from '../../world/staticBatch.js'
 import { mergePrims, PRIM_MATERIAL } from '../../world/primGeometry.js'
-import { earthTexture, paverTexture } from '../../world/textures.js'
+import { grassTexture, paverTexture } from '../../world/textures.js'
 import { getAsset } from '../../../assets/assetManifest.js'
 import { randomLook } from '../../characters/look.js'
 import characters from '../../data/characters.json'
@@ -68,7 +68,7 @@ function Road() {
   const ref = useRef()
   const tex = useMemo(() => roadTexture(), [])
   const pav = useMemo(() => paverTexture(), [])
-  const earth = useMemo(() => earthTexture(), [])
+  const grass = useMemo(() => grassTexture(), [])
   const geos = useMemo(() => {
     const L = 480
     const strip = (x0, x1, uvx, uvz) => {
@@ -98,7 +98,7 @@ function Road() {
   return (
     <group ref={ref}>
       <mesh geometry={geos.earth} position-y={-0.05}>
-        <meshLambertMaterial map={earth} color="#b07a4c" />
+        <meshLambertMaterial map={grass} />
       </mesh>
       <mesh geometry={geos.road} position-y={0.01}>
         <meshLambertMaterial map={tex} />

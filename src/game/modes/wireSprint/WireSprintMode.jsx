@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSprint, race, sprintInput } from './wireSprintStore.js'
-import { sprintResult, AVENUES, EDGE, ROADBLOCKS } from './wireSprintLogic.js'
+import { sprintResult, TRACKS } from './wireSprintLogic.js'
 import { briefSprint } from './WireSprintScene.jsx'
 import { formatNaira } from '../../narrative/stats.js'
 import { openShareCard } from '../../../components/share/shareCard.js'
@@ -19,7 +19,8 @@ function Radar({ hud }) {
     if (!c || !hud) return
     const g = c.getContext('2d')
     const S = c.width
-    const k = S / (EDGE * 2 + 16)
+    const track = hud.track || TRACKS[0]
+    const k = S / (track.edge * 2 + 16)
     const X = (x) => S / 2 + x * k
     const Z = (z) => S / 2 + z * k
     g.clearRect(0, 0, S, S)
@@ -27,17 +28,17 @@ function Radar({ hud }) {
     g.fillRect(0, 0, S, S)
     g.strokeStyle = '#5b5f68'
     g.lineWidth = 5
-    for (const a of AVENUES) {
+    for (const a of track.avenues) {
       g.beginPath()
-      g.moveTo(X(a), Z(-EDGE))
-      g.lineTo(X(a), Z(EDGE))
-      g.moveTo(X(-EDGE), Z(a))
-      g.lineTo(X(EDGE), Z(a))
+      g.moveTo(X(a), Z(-track.edge))
+      g.lineTo(X(a), Z(track.edge))
+      g.moveTo(X(-track.edge), Z(a))
+      g.lineTo(X(track.edge), Z(a))
       g.stroke()
     }
     g.strokeStyle = '#e2553a'
     g.lineWidth = 3
-    for (const [x1, z1, x2, z2] of ROADBLOCKS) {
+    for (const [x1, z1, x2, z2] of track.roadblocks) {
       const mx = (x1 + x2) / 2
       const mz = (z1 + z2) / 2
       g.beginPath()
@@ -96,7 +97,9 @@ export default function WireSprintMode({ params = {}, onFinish }) {
   const started = useSprint((s) => s.started)
   const ended = useSprint((s) => s.ended)
   const hud = useSprint((s) => s.hud)
+  const selectedTrackId = useSprint((s) => s.params.track || TRACKS[0].id)
   const [result, setResult] = useState(null)
+  const selectedTrack = TRACKS.find((track) => track.id === selectedTrackId) || TRACKS[0]
 
   useEffect(() => {
     useSprint.getState().start(params)
@@ -126,7 +129,8 @@ export default function WireSprintMode({ params = {}, onFinish }) {
     return (
       <div className="fee-intro">
         <h2>Beat-the-Bet Wire Sprint</h2>
-        <p>Wuse, Abuja, at dusk. The bet closes in ninety seconds. Hit the three drop points (a bank and two bureaux de change) in any order before the clock runs out, and before either rival bettor's driver gets all three: then the pool is cleared.</p>
+        <p>Each run picks a city course at random. Hit all three drop points in any order before the ninety-second bet closes, and before either rival bettor's driver gets all three: then the pool is cleared.</p>
+        <p className="muted">Today's course: <strong>{selectedTrack.label}</strong>. {selectedTrack.description}</p>
         <ul className="move-list">
           <li>
             <strong>The green beams are the drops.</strong> The radar (top right) shows them, the rivals (red) and you (yellow).

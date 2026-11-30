@@ -20,6 +20,7 @@ describe('new story campaigns', () => {
     for (const id of addedCampaigns) {
       const campaign = CAMPAIGNS.find((c) => c.id === id)
       expect(campaign, id).toBeTruthy()
+      expect(campaign.art, `${id} story artwork`).toBeTruthy()
       expect(storyCtx.chapters[campaign.firstChapter]?.campaign).toBe(id)
       expect(storyCtx.chapters[campaign.firstChapter]?.world).toBe(campaign.world)
     }

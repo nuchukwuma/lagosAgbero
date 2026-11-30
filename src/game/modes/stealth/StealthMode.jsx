@@ -19,8 +19,8 @@ import { playVoice, preloadVoices } from '../../audio/voice/voice.js'
 const TEXT = {
   backGate: {
     title: 'Back Gate',
-    intro: 'Night on campus. The porter has locked the hostel and the guards are walking their rounds with torches. Get out through the back gate before dawn.',
-    goal: 'Every guard asleep opens the back gate.',
+    intro: 'Night on campus. The porter has locked the hostel and the guards are walking their rounds with torches. There is no key: take down every guard from behind and the back gate opens. Then walk through it before dawn.',
+    goal: 'No key needed: take down every guard, then go through the open gate.',
     home: 'the hostel',
     go: 'Sneak out',
     brief: 'brief_backGate',
@@ -187,10 +187,10 @@ export default function StealthMode({ params: given = {}, onFinish, mission: mis
             <strong>Walk, don't run.</strong> You move crouched. Running is quicker, but guards close by hear it.
           </li>
           <li>
-            <strong>Take them down from behind:</strong> get next to a guard who hasn't seen you and press <b>TAKE DOWN</b> (E). He drops his money. A guard who finds a sleeping colleague comes looking.
+            <strong>Take them down from behind:</strong> get next to a guard who hasn't seen you and press <b>TAKE DOWN</b> (E). He drops his money. A guard who finds a sleeping colleague comes looking. For Back Gate, every guard must be asleep; no key is needed.
           </li>
           <li>
-            <strong>{text.goal}</strong> Caught, you start again from {text.home} ({hud.tries || 3} tries).
+            <strong>{text.goal}</strong> When the gate says OPEN, go to its green marker and walk through. Caught, you start again from {text.home} ({hud.tries || 3} tries).
           </li>
         </ul>
         <p className="muted">Move with the stick or WASD / arrows; turn the camera by dragging, or V.</p>
@@ -281,8 +281,8 @@ export default function StealthMode({ params: given = {}, onFinish, mission: mis
                 ? 'The regalia is yours: back to the farm road!'
                 : `Sentries awake: ${hud.left} of ${hud.total} · the regalia is on the altar`
               : hud.open
-                ? 'The gate is open: go!'
-                : `Guards awake: ${hud.left} of ${hud.total}`}
+              ? 'The gate is open: go!'
+              : `No key needed · guards awake: ${hud.left} of ${hud.total}`}
           </span>
           <span>
             {'♥'.repeat(Math.max(0, hud.tries))} · {formatNaira(hud.cash)}

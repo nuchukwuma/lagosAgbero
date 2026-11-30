@@ -3933,7 +3933,9 @@ svg .is-chase { fill: #e53935; stroke: #fff; stroke-width: 0.6; animation: map-p
 .games-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; width: min(100%, 980px); margin-bottom: 12px; }
 .games-group { display: flex; flex-direction: column; gap: 6px; background: rgba(0, 0, 0, 0.25); padding: 10px; border: 2px solid rgba(255, 255, 255, 0.08); }
 .games-group h3 { margin: 0 0 4px; font-size: 15px; color: #ffd23a; }
-.games-btn { text-align: left; font-size: 13px; padding: 8px 10px; }
+.games-btn { text-align: left; font-size: 13px; padding: 8px 10px; display: flex; flex-direction: row; align-items: center; gap: 10px; }
+.games-picture { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 9px; color: #ffd23a; background: linear-gradient(145deg, rgba(240, 196, 0, 0.23), rgba(44, 90, 160, 0.28)); border: 1px solid rgba(255, 210, 58, 0.35); }
+.games-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 /* the pixel portrait: crisp, filling the disc down to the shoulders */
 .portrait.pixel-face { background: #3a2c22; }
 .portrait.pixel-face img { image-rendering: pixelated; object-fit: contain; padding: 4px 6px 0; box-sizing: border-box; object-position: 50% 100%; }
@@ -3990,7 +3992,7 @@ svg .is-chase { fill: #e53935; stroke: #fff; stroke-width: 0.6; animation: map-p
 @media (max-height: 460px) { .tutorial-bubble p { font-size: 14px; margin-bottom: 6px; } .tutorial-bubble { padding: 8px 12px; } }
 .tutorial-row .btn:not(.btn-primary) { background: transparent; color: #1a1408; border-color: rgba(26, 20, 8, 0.5); }
 .how-to-play .tutorial-again { margin-top: 8px; }
-.games-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.games-btn { display: flex; flex-direction: row; align-items: center; gap: 10px; }
 .games-btn small { font-weight: 400; opacity: 0.75; font-size: 12px; }
 .games-best { font-style: normal; font-size: 11px; color: #8ff0a4; }
 .hud-games { pointer-events: none; }

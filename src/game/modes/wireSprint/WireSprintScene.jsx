@@ -7,7 +7,7 @@ import { playerState, shake } from '../../world/worldState.js'
 import { sfx, engine } from '../../audio/audio.js'
 import { playVoice, preloadVoices } from '../../audio/voice/voice.js'
 import { useSprint, race, readSprintInput } from './wireSprintStore.js'
-import { createSprint, stepSprint, AVENUES, HALF_ROAD, EDGE, ROADBLOCKS, ALLEYS, DROP_RADIUS } from './wireSprintLogic.js'
+import { createSprint, stepSprint, EDGE, DROP_RADIUS } from './wireSprintLogic.js'
 
 // The Wire Sprint in 3D: a Wuse street grid at dusk. Avenues with lane lines,
 // lawned blocks of office towers and big houses, the drop points as tall
@@ -18,48 +18,49 @@ const DEG = Math.PI / 180
 const SPAN = EDGE * 2 + 30
 const TOWERS = ['officeBlock', 'agencyTower', 'warehouseOffice', 'officeSmall', 'partySecretariat', 'richManHouse', 'politicianMansion', 'bigManDuplex']
 
-function Roads() {
+function Roads({ track }) {
   const dashes = useMemo(() => {
     const out = []
-    for (const a of AVENUES)
-      for (let v = -EDGE; v < EDGE; v += 9) {
+    for (const a of track.avenues)
+      for (let v = -track.edge; v < track.edge; v += 9) {
         out.push([a, v, 0]) // north-south avenue
         out.push([v, a, 90]) // east-west avenue
       }
     return out
-  }, [])
+  }, [track])
+  const span = track.edge * 2 + 14
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2} position-y={-0.05}>
         <planeGeometry args={[SPAN + 200, SPAN + 200]} />
         <meshStandardMaterial color="#4f6b3d" roughness={1} />
       </mesh>
-      {AVENUES.map((a) => (
+      {track.avenues.map((a) => (
         <group key={a}>
           <mesh rotation-x={-Math.PI / 2} position={[a, 0.01, 0]}>
-            <planeGeometry args={[HALF_ROAD * 2, EDGE * 2 + 14]} />
+            <planeGeometry args={[track.halfRoad * 2, span]} />
             <meshStandardMaterial color="#38393d" roughness={0.95} />
           </mesh>
           <mesh rotation-x={-Math.PI / 2} position={[0, 0.012, a]}>
-            <planeGeometry args={[EDGE * 2 + 14, HALF_ROAD * 2]} />
+            <planeGeometry args={[span, track.halfRoad * 2]} />
             <meshStandardMaterial color="#38393d" roughness={0.95} />
           </mesh>
           {/* kerbs */}
           {[-1, 1].map((s) => (
             <group key={s}>
-              <mesh position={[a + s * (HALF_ROAD + 0.4), 0.08, 0]}>
-                <boxGeometry args={[0.8, 0.16, EDGE * 2 + 14]} />
+              <mesh position={[a + s * (track.halfRoad + 0.4), 0.08, 0]}>
+                <boxGeometry args={[0.8, 0.16, span]} />
                 <meshStandardMaterial color="#b9b4a8" />
               </mesh>
-              <mesh position={[0, 0.081, a + s * (HALF_ROAD + 0.4)]}>
-                <boxGeometry args={[EDGE * 2 + 14, 0.16, 0.8]} />
+              <mesh position={[0, 0.081, a + s * (track.halfRoad + 0.4)]}>
+                <boxGeometry args={[span, 0.16, 0.8]} />
                 <meshStandardMaterial color="#b9b4a8" />
               </mesh>
             </group>
           ))}
         </group>
       ))}
-      {ALLEYS.map((al, i) => {
+      {track.alleys.map((al, i) => {
         const v = al.from[0] === al.to[0]
         const len = Math.hypot(al.to[0] - al.from[0], al.to[1] - al.from[1])
         return (
@@ -128,6 +129,27 @@ function Blocks({ colliders }) {
   )
 }
 
+function Skyline({ track }) {
+  const buildings = useMemo(() => {
+    const byModel = {}
+    const outer = track.edge + 34
+    for (let i = 0, v = -track.edge + 16; v <= track.edge - 16; i++, v += 36) {
+      const model = TOWERS[(i * 3) % TOWERS.length]
+      for (const [x, z] of [[-outer, v], [outer, -v], [v, -outer], [-v, outer]]) {
+        ;(byModel[model] ||= []).push({ position: [x, 0.1, z], rotation: 0, scale: 1.2 + (i % 3) * 0.15 })
+      }
+    }
+    return byModel
+  }, [track])
+  return (
+    <group>
+      {Object.entries(buildings).map(([name, items]) => (
+        <ModelInstances key={name} name={name} items={items} />
+      ))}
+    </group>
+  )
+}
+
 function Drop({ d }) {
   const beam = useRef()
   useFrame((st) => {
@@ -176,8 +198,8 @@ function Boosts({ s }) {
   )
 }
 
-function Roadblocks() {
-  return ROADBLOCKS.map(([x1, z1, x2, z2], i) => {
+function Roadblocks({ track }) {
+  return track.roadblocks.map(([x1, z1, x2, z2], i) => {
     const mx = (x1 + x2) / 2
     const mz = (z1 + z2) / 2
     const ns = x1 === x2
@@ -194,8 +216,8 @@ function Roadblocks() {
   })
 }
 
-function Carts() {
-  const items = ALLEYS.flatMap((a) => a.carts.map(([x, z]) => ({ position: [x, 0, z], rotation: 0, scale: 1 })))
+function Carts({ track }) {
+  const items = track.alleys.flatMap((a) => a.carts.map(([x, z]) => ({ position: [x, 0, z], rotation: 0, scale: 1 })))
   return <ModelInstances name="crates" items={items} />
 }
 
@@ -226,7 +248,7 @@ export default function WireSprintScene() {
       playerState.chaseView = null
       engine(null) // the engine sound stops
     }
-  }, [attempt]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [attempt, params.track]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useFrame((_, dt) => {
     const ss = race.current
@@ -260,6 +282,7 @@ export default function WireSprintScene() {
           speed: Math.round(Math.abs(c.speed) * 3.6),
           boost: c.boost > 0,
           car: { x: c.x, z: c.z, heading: c.heading },
+          track: ss.track,
           drops: ss.drops.map((d) => ({ name: d.name, hit: d.hit, x: d.x, z: d.z, dist: Math.round(Math.hypot(d.x - c.x, d.z - c.z)) })),
           rivals: ss.rivals.map((r) => ({ name: r.name, hits: r.hits, x: r.x, z: r.z })),
         },
@@ -271,10 +294,11 @@ export default function WireSprintScene() {
   if (!s) return null
   return (
     <group>
-      <Roads />
+      <Roads track={s.track} />
       <Blocks colliders={s.colliders} />
-      <Roadblocks />
-      <Carts />
+      <Skyline track={s.track} />
+      <Roadblocks track={s.track} />
+      <Carts track={s.track} />
       {s.drops.map((d) => (
         <Drop key={d.id} d={d} />
       ))}

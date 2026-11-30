@@ -1,6 +1,7 @@
 // Wire Sprint: what the overlay shows. The race itself (wireSprintLogic) lives
 // in `race.current`, stepped by WireSprintScene inside the 3D canvas.
 import { create } from 'zustand'
+import { randomTrack } from './wireSprintLogic.js'
 
 export const race = { current: null }
 export const sprintInput = { keys: new Set(), touch: { left: false, right: false, gas: false, brake: false } }
@@ -22,9 +23,9 @@ export const useSprint = create((set) => ({
   attempt: 0,
   hud: null, // { time, speed, boost, drops: [{ name, hit, dist, dir }], rivals: [{ name, hits }] }
   ended: false,
-  start: (params) => set((s) => ({ active: true, started: false, params, ended: false, hud: null, attempt: s.attempt + 1 })),
+  start: (params) => set((s) => ({ active: true, started: false, params: { ...params, track: randomTrack().id }, ended: false, hud: null, attempt: s.attempt + 1 })),
   begin: () => set({ started: true }),
-  retry: () => set((s) => ({ started: true, ended: false, hud: null, attempt: s.attempt + 1 })),
+  retry: () => set((s) => ({ started: true, params: { ...s.params, track: randomTrack().id }, ended: false, hud: null, attempt: s.attempt + 1 })),
   reset: () => {
     race.current = null
     sprintInput.keys.clear()

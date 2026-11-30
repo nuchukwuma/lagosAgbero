@@ -1,11 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { createSprint, stepSprint, sprintResult, buildGraph, route, DROPS, START, ALLEYS, MAX_SPEED } from './wireSprintLogic.js'
+import { createSprint, stepSprint, sprintResult, buildGraph, route, DROPS, START, ALLEYS, MAX_SPEED, TRACKS, randomTrack } from './wireSprintLogic.js'
 import { resolveCollisions } from '../../world/layout.js'
 
 const k = (x, z) => `${x},${z}`
 const blocked = (s, x, z) => {
   const p = { x, z }
-  resolveCollisions(p, 1.3, s.colliders, { minX: -128, maxX: 128, minZ: -128, maxZ: 128 })
+  const edge = s.track.edge
+  resolveCollisions(p, 1.3, s.colliders, { minX: -edge, maxX: edge, minZ: -edge, maxZ: edge })
   return Math.hypot(p.x - x, p.z - z) > 0.01
 }
 
@@ -44,6 +45,27 @@ describe('Beat-the-Bet Wire Sprint', () => {
     // a closed stretch is not used
     const r = route(g, k(-40, -40), k(-40, 40))
     expect(r.length).toBeGreaterThan(80)
+  })
+
+  it('each original course has reachable drops and rival routes', () => {
+    for (const track of TRACKS) {
+      const s = createSprint({ track: track.id })
+      const g = buildGraph(track)
+      const start = k(track.start.x, track.start.z)
+      expect(blocked(s, track.start.x, track.start.z), track.label).toBe(false)
+      for (const d of track.drops) {
+        expect(route(g, start, k(d.x, d.z)), `${track.id}: ${d.name}`).toBeTruthy()
+        expect(blocked(s, d.x, d.z), `${track.id}: ${d.name}`).toBe(false)
+      }
+      for (const rivalStart of track.rivalStarts)
+        for (const d of track.drops) expect(route(g, rivalStart, k(d.x, d.z)), `${track.id}: rival route`).toBeTruthy()
+    }
+  })
+
+  it('can randomly pick each original course', () => {
+    expect(randomTrack(() => 0).id).toBe(TRACKS[0].id)
+    expect(randomTrack(() => 0.5).id).toBe(TRACKS[1].id)
+    expect(randomTrack(() => 0.99).id).toBe(TRACKS[2].id)
   })
 
   it('a good driver beats the rivals; a dawdler loses the pool to them', () => {
@@ -89,5 +111,18 @@ describe('Beat-the-Bet Wire Sprint', () => {
     Object.assign(r.car, { x: -40, z: 30, heading: Math.PI, speed: 15 })
     for (let i = 0; i < 120; i++) stepSprint(r, 1 / 30, { gas: 1 })
     expect(r.car.z).toBeGreaterThan(0)
+  })
+
+  it('cars collide with rivals instead of passing through them', () => {
+    const s = createSprint()
+    const rival = s.rivals[0]
+    Object.assign(s.car, { x: 0, z: 0, heading: 0, speed: 12 })
+    Object.assign(rival, { x: 0, z: 1.5, speed: 0, delay: 1 })
+
+    stepSprint(s, 1 / 30, { gas: 1 })
+
+    expect(s.events.some((event) => event.type === 'bump' && event.rival === rival.name)).toBe(true)
+    expect(s.car.speed).toBeLessThan(12)
+    expect(Math.hypot(s.car.x - rival.x, s.car.z - rival.z)).toBeGreaterThanOrEqual(2.6)
   })
 })
