@@ -140,7 +140,7 @@ export async function drawShareCard(canvas, card) {
 export async function shareCanvas(canvas, text) {
   const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'))
   if (!blob) return 'failed'
-  const file = new File([blob], 'naijavice.png', { type: 'image/png' })
+  const file = new File([blob], 'seegbese.png', { type: 'image/png' })
   try {
     if (navigator.canShare?.({ files: [file] })) {
       await navigator.share({ files: [file], text })
@@ -158,7 +158,7 @@ export async function saveCanvas(canvas, blob) {
   const url = URL.createObjectURL(b)
   const a = document.createElement('a')
   a.href = url
-  a.download = 'naijavice.png'
+  a.download = 'seegbese.png'
   document.body.appendChild(a)
   a.click()
   a.remove()

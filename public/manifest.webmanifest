@@ -1,7 +1,7 @@
 {
-  "name": "NaijaVice",
-  "short_name": "NaijaVice",
-  "description": "Three satirical story games set in Nigeria. Fictional, comic, and full of choices.",
+  "name": "SeeGBese",
+  "short_name": "SeeGBese",
+  "description": "Story adventures and mini-games set in Nigeria. Fictional, comic, and full of choices.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
@@ -10,8 +10,8 @@
     "standalone"
   ],
   "orientation": "any",
-  "background_color": "#1a1408",
-  "theme_color": "#1a1408",
+  "background_color": "#0a0a0d",
+  "theme_color": "#0a0a0d",
   "icons": [
     {
       "src": "icons/icon-192.png",

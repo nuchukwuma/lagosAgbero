@@ -1,4 +1,4 @@
-# NaijaVice upgrade plan
+# SeeGBese upgrade plan
 
 The brief: new story arcs (Port Harcourt cultist, Abuja big boy, Lekki tech-bro,
 Computer Village hustler, campus exam syndicate), a bigger city with enterable

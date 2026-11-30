@@ -35,7 +35,7 @@ function customServer() {
   }
 }
 
-export const inviteText = (code, link) => `Come and play NaijaVice with me! Room code: ${code}\n${link}`
+export const inviteText = (code, link) => `Come and play SeeGBese with me! Room code: ${code}\n${link}`
 
 /** WhatsApp's share link (opens the app, or WhatsApp Web, with the message ready to send). */
 export const whatsappLink = (code, link = roomLink(code)) => `https://wa.me/?text=${encodeURIComponent(inviteText(code, link))}`
@@ -45,7 +45,7 @@ export async function shareRoom(code) {
   const link = roomLink(code)
   try {
     if (navigator.share) {
-      await navigator.share({ title: 'NaijaVice', text: inviteText(code, link), url: link })
+      await navigator.share({ title: 'SeeGBese', text: inviteText(code, link), url: link })
       return 'shared'
     }
   } catch (e) {

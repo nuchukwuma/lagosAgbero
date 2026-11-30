@@ -505,7 +505,7 @@ const MOODS = {
     scale: [0, 2, 4, 7, 9, 12, 14],
     leadWave: 'triangle',
   },
-  // the NaijaVice theme (title screen): a sunny highlife tune. A written
+  // the SeeGBese theme (title screen): a sunny highlife tune. A written
   // melody every other four bars; in between, the "guitar" plays around it
   menu: {
     bpm: 100,

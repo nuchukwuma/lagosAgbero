@@ -18,7 +18,7 @@ export default function ShareCardModal() {
     }
   }, [card])
   if (!card) return null
-  const text = `${card.title}${card.line ? ` (${card.line})` : ''} · NaijaVice`
+  const text = `${card.title}${card.line ? ` (${card.line})` : ''} · SeeGBese`
   return (
     <div className="overlay share-modal" onClick={closeShareCard} role="dialog" aria-modal="true" aria-label="Share card">
       <div className="share-card-box" onClick={(e) => e.stopPropagation()}>

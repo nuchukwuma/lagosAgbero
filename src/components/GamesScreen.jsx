@@ -16,6 +16,13 @@ const LEVELS = [
   ['Normal', 0.45],
   ['Hard', 0.85],
 ]
+const CATEGORIES = [
+  ['all', 'All games'],
+  ['action', 'Action'],
+  ['board', 'Board & card'],
+  ['arcade', 'Arcade'],
+  ['story', 'Story events'],
+]
 
 // street-fight opponents for a quick fight (no story characters' big moments)
 const FIGHTERS = ['kpakpa', 'scatter', 'thug', 'passenger', 'angryDriver', 'conductor', 'giggles', 'spike', 'taskForce']
@@ -76,14 +83,27 @@ const STORY_EVENTS = [
   { mode: 'initiation', label: 'Initiation questions', params: { questions: ['knocks', 'money', 'hyena', 'form', 'boss'], seconds: 12 } },
 ]
 
-function GameCard({ label, blurb, best, icon = 'star', onPlay }) {
+function GameCard({ label, blurb, best, icon = 'star', category, onPlay }) {
   return (
-    <button className="btn games-btn" onClick={onPlay}>
-      <span className="games-picture"><Icon name={icon} size={32} /></span>
-      <span className="games-copy">
-        <strong>{label}</strong>
-        {blurb && <small>{blurb}</small>}
-        {best && <em className="games-best">Best: {best}</em>}
+    <button className={`game-card category-${category}`} onClick={onPlay} aria-label={`Play ${label}`}>
+      <span className="game-card-main">
+        <span className={`game-card-icon badge-${category}`} aria-hidden="true"><Icon name={icon} size={25} /></span>
+        <span className="game-card-copy">
+          <strong>{label}</strong>
+          {blurb && <small>{blurb}</small>}
+        </span>
+      </span>
+      <span className="game-card-footer">
+        <span className="game-card-tags">
+          <span className="game-category-tag">{category === 'board' ? 'Board & card' : category === 'story' ? 'Story event · dev' : category}</span>
+          {best && <span className="games-best">Best: {best}</span>}
+        </span>
+        <span className="game-play-chip">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7 4.5v15l12-7.5z" />
+          </svg>
+          PLAY
+        </span>
       </span>
     </button>
   )
@@ -92,57 +112,130 @@ function GameCard({ label, blurb, best, icon = 'star', onPlay }) {
 export default function GamesScreen({ onBack }) {
   const playGame = useGameStore((s) => s.playGame)
   const [level, setLevel] = useState(0.1)
+  const [category, setCategory] = useState('all')
+  const [query, setQuery] = useState('')
   const dev = devToolsOn()
   const play = (mode, label, params = {}) => playGame({ mode, label, params: { ...params, level, recreational: true } })
   const arcadeBest = (id) => (bestScore(id) ? String(bestScore(id)) : null)
+  const games = [
+    ...ACTION.map((game) => ({
+      ...game,
+      category: 'action',
+      best: game.best ? game.best() : arcadeBest(game.id),
+      onPlay: () => play(game.mode, game.label, game.params()),
+    })),
+    ...BOARD.map((game) => ({
+      ...game,
+      category: 'board',
+      best: arcadeBest(game.id),
+      onPlay: () => play(game.id, game.label),
+    })),
+    ...ARCADE.map((game) => ({
+      ...game,
+      category: 'arcade',
+      best: arcadeBest(game.id),
+      onPlay: () => play(game.id, game.label),
+    })),
+    ...(dev ? STORY_EVENTS.map((event) => ({
+      id: event.mode,
+      label: event.label,
+      blurb: '',
+      icon: 'star',
+      category: 'story',
+      best: null,
+      onPlay: () => play(event.mode, event.label, event.params),
+    })) : []),
+  ]
+  const categories = CATEGORIES.filter(([id]) => id !== 'story' || dev)
+  const filteredGames = games.filter((game) => {
+    const matchesCategory = category === 'all' || game.category === category
+    const categoryLabel = categories.find(([id]) => id === game.category)?.[1] || ''
+    const searchText = `${game.label} ${game.blurb} ${categoryLabel}`.toLowerCase()
+    return matchesCategory && (!query.trim() || searchText.includes(query.trim().toLowerCase()))
+  })
+  const records = games.filter((game) => game.best).length
   return (
-    <div className="screen games-screen">
-      <h2>Games</h2>
-      <p className="muted">Just play: no story, no saves. Every game gets a little harder the more you play it.</p>
-      <div className="games-level" role="radiogroup" aria-label="Difficulty">
-        <span>Difficulty</span>
-        {LEVELS.map(([name, v]) => (
-          <button key={name} className={`chip ${Math.abs(level - v) < 0.01 ? 'on' : ''}`} onClick={() => setLevel(v)} aria-pressed={Math.abs(level - v) < 0.01}>
-            {name}
+    <div className="screen games-screen arcade-screen">
+      <header className="arcade-topbar">
+        <div className="arcade-brand-group">
+          <button className="arcade-home-btn" onClick={onBack} aria-label="Back to home">
+            <span aria-hidden="true">←</span> Home
           </button>
-        ))}
-      </div>
-      {dev && (
-        <label className="games-level">
-          Story point (dev) <input type="range" min="0" max="1" step="0.05" value={level} onChange={(e) => setLevel(Number(e.target.value))} /> <strong>{Math.round(level * 100)}%</strong>
-        </label>
-      )}
-      <div className="games-groups">
-        <section className="games-group">
-          <h3>Action</h3>
-          {ACTION.map((g) => (
-            <GameCard key={g.id} label={g.label} blurb={g.blurb} icon={g.icon} best={g.best ? g.best() : arcadeBest(g.id)} onPlay={() => play(g.mode, g.label, g.params())} />
-          ))}
-        </section>
-        <section className="games-group">
-          <h3>Board &amp; card</h3>
-          {BOARD.map((g) => (
-            <GameCard key={g.id} label={g.label} blurb={g.blurb} icon={g.icon} best={arcadeBest(g.id)} onPlay={() => play(g.id, g.label)} />
-          ))}
-        </section>
-        <section className="games-group">
-          <h3>Arcade</h3>
-          {ARCADE.map((g) => (
-            <GameCard key={g.id} label={g.label} blurb={g.blurb} icon={g.icon} best={arcadeBest(g.id)} onPlay={() => play(g.id, g.label)} />
-          ))}
-        </section>
-        {dev && (
-          <section className="games-group">
-            <h3>Story events (dev)</h3>
-            {STORY_EVENTS.map((c) => (
-              <GameCard key={c.label} label={c.label} onPlay={() => play(c.mode, c.label, c.params)} />
+          <div className="arcade-page-title">
+            <span className="arcade-eyebrow">SeeGBese</span>
+            <h1>Play Arcade</h1>
+          </div>
+        </div>
+        <div className="arcade-header-actions">
+          <label className="arcade-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m16 16 5 5" />
+            </svg>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Find a mini-game..."
+              aria-label="Find a mini-game"
+            />
+            {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search">×</button>}
+          </label>
+          <div className="arcade-records" title="Games with a personal best">
+            <span aria-hidden="true">★</span> {records} {records === 1 ? 'record' : 'records'}
+          </div>
+        </div>
+      </header>
+      <main className="arcade-main">
+        <div className="arcade-intro">
+          <p>Pick a game and hit the streets. No story to finish—just play, practice, and beat your best.</p>
+          <div className="games-level arcade-level" role="radiogroup" aria-label="Difficulty">
+            <span>Difficulty</span>
+            {LEVELS.map(([name, value]) => (
+              <button key={name} className={`chip ${Math.abs(level - value) < 0.01 ? 'on' : ''}`} onClick={() => setLevel(value)} aria-pressed={Math.abs(level - value) < 0.01}>
+                {name}
+              </button>
+            ))}
+          </div>
+          {dev && (
+            <label className="games-level arcade-dev-level">
+              Story point (dev) <input type="range" min="0" max="1" step="0.05" value={level} onChange={(event) => setLevel(Number(event.target.value))} /> <strong>{Math.round(level * 100)}%</strong>
+            </label>
+          )}
+        </div>
+        <nav className="arcade-tabs" aria-label="Game categories">
+          {categories.map(([id, label]) => {
+            const count = id === 'all' ? games.length : games.filter((game) => game.category === id).length
+            return (
+              <button key={id} type="button" className={`arcade-tab ${category === id ? 'active' : ''}`} aria-pressed={category === id} onClick={() => setCategory(id)}>
+                {label} <span>{count}</span>
+              </button>
+            )
+          })}
+        </nav>
+        {filteredGames.length ? (
+          <section className="games-grid" aria-label="Available games" aria-live="polite">
+            {filteredGames.map((game) => (
+              <GameCard
+                key={`${game.category}-${game.id}`}
+                label={game.label}
+                blurb={game.blurb}
+                best={game.best}
+                icon={game.icon}
+                category={game.category}
+                onPlay={game.onPlay}
+              />
             ))}
           </section>
+        ) : (
+          <section className="arcade-empty" aria-live="polite">
+            <h2>No games found</h2>
+            <p>Try a different search or show the full arcade.</p>
+            <button type="button" className="arcade-reset" onClick={() => { setQuery(''); setCategory('all') }}>Show all games</button>
+          </section>
         )}
-      </div>
-      <button className="btn" onClick={onBack}>
-        Back
-      </button>
+        <button className="arcade-bottom-home" onClick={onBack}>← Back to Home</button>
+      </main>
     </div>
   )
 }

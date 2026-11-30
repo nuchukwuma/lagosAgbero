@@ -7,8 +7,8 @@ const SCREENS = [
 export default function MenuHeader({ active, onNavigate, trailing }) {
   return (
     <header className="menu-topbar">
-      <button className="menu-brand" type="button" onClick={() => onNavigate('title')} aria-label="NaijaVice home">
-        NAIJA<span>VICE</span>
+      <button className="menu-brand" type="button" onClick={() => onNavigate('title')} aria-label="SeeGBese home">
+        SeeG<span>Bese</span>
       </button>
       <nav className="menu-nav" aria-label="Main menu">
         {SCREENS.map(([screen, label]) => (

@@ -85,8 +85,8 @@ export default function TitleScreen({ onNavigate, onContinue }) {
       <MenuHeader active="title" onNavigate={navigate} trailing={<MusicButton />} />
       <header className="landing-hero">
         <p className="landing-kicker">Lagos · Abuja · Port Harcourt · Onitsha</p>
-        <h1 className="landing-logo">
-          NAIJA<span>VICE</span>
+        <h1 className="landing-logo" aria-label="SeeGBese">
+          SeeG<span>Bese</span>
         </h1>
         <p className="tagline">Hustle, scheme, survive. Every choice counts, and Naija go remember.</p>
       </header>
