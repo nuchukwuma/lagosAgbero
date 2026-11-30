@@ -29,7 +29,7 @@ function Screen() {
     case 'games':
       return <GamesScreen onBack={back} />
     case 'online':
-      return <OnlineScreen onBack={back} />
+      return <OnlineScreen onBack={back} onNavigate={goTo} />
     case 'assets':
       return (
         <Suspense fallback={null}>
@@ -37,7 +37,7 @@ function Screen() {
         </Suspense>
       )
     case 'newGame':
-      return <NewGameScreen onStart={newGame} onBack={back} />
+      return <NewGameScreen onStart={newGame} onBack={back} onNavigate={goTo} />
     case 'load':
       return (
         <div className="screen load-screen">

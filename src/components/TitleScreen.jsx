@@ -6,6 +6,7 @@ import { webglSupport } from '../game/world/webgl.js'
 import WebGLHelp from './help/WebGLHelp.jsx'
 import { useEffect, useState } from 'react'
 import Icon from './Icon.jsx'
+import MenuHeader from './MenuHeader.jsx'
 import CityPreview from './landing/CityPreview.jsx'
 import RoomModal from './landing/RoomModal.jsx'
 import { presetStory } from './NewGameScreen.jsx'
@@ -74,10 +75,14 @@ const WHO = {
 export default function TitleScreen({ onNavigate, onContinue }) {
   const hasSave = Boolean(latestSave())
   const [modal, setModal] = useState(null) // 'join' | 'create'
+  const navigate = (screen) => {
+    if (screen === 'online') setRoomIntent(null)
+    onNavigate(screen)
+  }
   return (
     <div className="screen title-screen landing">
       <CityPreview />
-      <MusicButton />
+      <MenuHeader active="title" onNavigate={navigate} trailing={<MusicButton />} />
       <header className="landing-hero">
         <p className="landing-kicker">Lagos · Abuja · Port Harcourt · Onitsha</p>
         <h1 className="landing-logo">
@@ -133,9 +138,14 @@ export default function TitleScreen({ onNavigate, onContinue }) {
       </div>
 
       <section className="landing-archetypes" aria-label="Choose your story">
-        <h2 className="landing-h">Choose who you are</h2>
+        <div className="landing-section-head">
+          <h2 className="landing-h">Choose who you are</h2>
+          <button className="landing-all-stories" onClick={() => onNavigate('newGame')}>
+            All stories →
+          </button>
+        </div>
         <div className="arch-row">
-          {CAMPAIGNS.map((c) => (
+          {CAMPAIGNS.filter((c) => isPublicCampaign(c.id)).map((c) => (
             <button
               key={c.id}
               className={`arch-card ${c.comingSoon ? 'is-coming' : ''}`}
