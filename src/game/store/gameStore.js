@@ -17,7 +17,7 @@ import { applyEffects, resultToEffects } from '../narrative/effects.js'
 import { checkCondition } from '../narrative/conditions.js'
 import { useWorldStore, playerState } from '../world/worldState.js'
 import { styleOf, styleFlags, costOf, ownedAfter } from '../systems/wardrobe.js'
-import { campaignById, campaignOf, chapterCampaign } from '../narrative/campaigns.js'
+import { DEFAULT_CAMPAIGN, campaignById, campaignOf, chapterCampaign, isPublicCampaign } from '../narrative/campaigns.js'
 import { collectFind } from '../systems/finds.js'
 import { effectsFor } from '../systems/reactions.js'
 import { useStreet } from '../world/streetState.js'
@@ -80,6 +80,10 @@ export const useGameStore = create((set, get) => {
 
     /** Start a campaign (campaigns.json): Area Boy, Grass to Grace, the campus story... */
     newGame: ({ name, nickname, look, campaign = 'areaBoy' }) => {
+      if (!isPublicCampaign(campaign)) {
+        set({ error: 'That story is coming soon.' })
+        return
+      }
       const c = campaignById(campaign)
       set({ game: engine.newGameState({ name, nickname, look, campaign: c.id, stats: c.startStats || {} }), screen: 'story', toasts: [] })
       dispatch((g) => engine.startChapter(storyCtx, g, c.firstChapter || FIRST_CHAPTER))
@@ -87,6 +91,11 @@ export const useGameStore = create((set, get) => {
 
     // Developer: new test player dropped straight into a chapter.
     devStart: (chapterId, sceneId) => {
+      const chapter = storyCtx.chapters[chapterId]
+      if (!chapter || (!import.meta.env.DEV && !isPublicCampaign(chapterCampaign(chapter)))) {
+        set({ error: 'That story is coming soon.' })
+        return
+      }
       const c = campaignById(chapterCampaign(storyCtx.chapters[chapterId]))
       set({ game: engine.newGameState({ name: c.hero?.name || 'Tester', nickname: c.hero?.nickname, look: c.hero?.look || null, campaign: c.id, stats: c.startStats || {} }), screen: 'story', toasts: [] })
       dispatch((g) => engine.startChapter(storyCtx, g, chapterId, sceneId))
@@ -377,6 +386,10 @@ export const useGameStore = create((set, get) => {
     load: (slot) => {
       const saved = loadGame(slot)
       if (!saved) return false
+      if (!import.meta.env.DEV && !isPublicCampaign(saved.campaign || DEFAULT_CAMPAIGN)) {
+        set({ error: 'That story is coming soon.' })
+        return false
+      }
       // Saves from older versions may lack stats added later: fill defaults.
       const game = { ...saved, stats: { ...defaultStats(), ...saved.stats }, flags: saved.flags || {}, memory: saved.memory || {} }
       recordChapters(game.story?.completedChapters) // saves from before Progress was kept count too

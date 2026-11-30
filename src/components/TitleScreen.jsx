@@ -10,7 +10,7 @@ import CityPreview from './landing/CityPreview.jsx'
 import RoomModal from './landing/RoomModal.jsx'
 import { presetStory } from './NewGameScreen.jsx'
 import { setRoomIntent } from '../game/online/invite.js'
-import { CAMPAIGNS } from '../game/narrative/campaigns.js'
+import { CAMPAIGNS, chapterCampaign, isPublicCampaign } from '../game/narrative/campaigns.js'
 import { ASSET_ROOT } from '../assets/assetManifest.js'
 import '@fontsource/bebas-neue/400.css'
 import '@fontsource/space-grotesk/500.css'
@@ -49,7 +49,7 @@ function DevChapterPicker() {
   return (
     <select className="dev-picker" value="" onChange={(e) => e.target.value && devStart(e.target.value)} aria-label="Dev: start chapter">
       <option value="">Dev: jump to chapter…</option>
-      {Object.values(storyCtx.chapters).filter((c) => !c.common).map((c) => (
+      {Object.values(storyCtx.chapters).filter((c) => !c.common && (import.meta.env.DEV || isPublicCampaign(chapterCampaign(c)))).map((c) => (
         <option key={c.id} value={c.id}>
           {c.title} ({c.id})
         </option>
@@ -90,7 +90,7 @@ export default function TitleScreen({ onNavigate, onContinue }) {
       <div className="landing-actions">
         <div className="landing-col">
           <h2 className="landing-h">Story</h2>
-          <p className="landing-blurb">Ten stories, 89 chapters. What you do is remembered, and the street talks.</p>
+          <p className="landing-blurb">Five stories ready now; five more coming soon. What you do is remembered, and the street talks.</p>
           {hasSave && (
             <button className="btn btn-primary btn-lux" onClick={onContinue}>
               Continue
@@ -138,7 +138,8 @@ export default function TitleScreen({ onNavigate, onContinue }) {
           {CAMPAIGNS.map((c) => (
             <button
               key={c.id}
-              className="arch-card"
+              className={`arch-card ${c.comingSoon ? 'is-coming' : ''}`}
+              disabled={c.comingSoon}
               style={c.art ? { '--art': `url(${ASSET_ROOT}/${c.art})` } : undefined}
               onClick={() => {
                 presetStory(c.id)
@@ -146,6 +147,7 @@ export default function TitleScreen({ onNavigate, onContinue }) {
               }}
             >
               <small>{WHO[c.id] || 'Story'}</small>
+              {c.comingSoon && <em>Coming soon</em>}
               <strong>{c.title}</strong>
               <span>{c.tagline}</span>
             </button>

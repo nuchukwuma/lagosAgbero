@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SKIN_TONES, LEGACY_BODIES } from '../game/characters/look.js'
-import { CAMPAIGNS } from '../game/narrative/campaigns.js'
+import { CAMPAIGNS, isPublicCampaign } from '../game/narrative/campaigns.js'
 import { endingsFound } from '../game/store/saveSystem.js'
 import { storyCtx } from '../game/narrative/storyData.js'
 import { ASSET_ROOT } from '../assets/assetManifest.js'
@@ -28,12 +28,12 @@ function StorySelect({ onPick, onBack }) {
         {CAMPAIGNS.map((c) => {
           const endings = Object.entries(storyCtx.endings).filter(([k, e]) => !k.startsWith('_') && (e.campaign || 'areaBoy') === c.id)
           return (
-            <button key={c.id} className="story-card" onClick={() => onPick(c)} style={c.art ? { '--art': `url(${ASSET_ROOT}/${c.art})` } : undefined}>
+            <button key={c.id} className={`story-card ${c.comingSoon ? 'is-coming' : ''}`} onClick={() => onPick(c)} disabled={c.comingSoon} style={c.art ? { '--art': `url(${ASSET_ROOT}/${c.art})` } : undefined}>
               <strong>{c.title}</strong>
               <span>{c.tagline}</span>
-              <small>
+              {c.comingSoon ? <small className="coming-label">Coming soon</small> : <small>
                 {endings.length} endings · found {endings.filter(([k]) => found.has(k)).length}
-              </small>
+              </small>}
             </button>
           )
         })}
@@ -48,13 +48,13 @@ function StorySelect({ onPick, onBack }) {
 
 // the landing page's archetype cards open a story straight at its hero screen
 let preset = null
-export const presetStory = (id) => (preset = id)
+export const presetStory = (id) => (preset = isPublicCampaign(id) ? id : null)
 
 export default function NewGameScreen({ onStart, onBack }) {
   const [campaign, setCampaign] = useState(() => {
     const c = preset && CAMPAIGNS.find((x) => x.id === preset)
     preset = null
-    return c || null
+    return c && isPublicCampaign(c.id) ? c : null
   })
   if (!campaign) return <StorySelect onPick={setCampaign} onBack={onBack} />
   return <HeroScreen key={campaign.id} campaign={campaign} onStart={onStart} onBack={() => setCampaign(null)} />

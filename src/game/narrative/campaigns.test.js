@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { CAMPAIGNS } from './campaigns.js'
+import { CAMPAIGNS, PUBLIC_CAMPAIGNS, isPublicCampaign } from './campaigns.js'
 import { storyCtx } from './storyData.js'
 import * as engine from './storyEngine.js'
+import { useGameStore } from '../store/gameStore.js'
 
 const addedCampaigns = ['abujaMirage', 'creekConfraternity', 'forbesTrap', 'ogaApprentice', 'sortOrCarryover']
 
@@ -20,10 +21,24 @@ describe('new story campaigns', () => {
     for (const id of addedCampaigns) {
       const campaign = CAMPAIGNS.find((c) => c.id === id)
       expect(campaign, id).toBeTruthy()
+      expect(campaign.comingSoon).toBe(true)
+      expect(isPublicCampaign(id)).toBe(false)
       expect(campaign.art, `${id} story artwork`).toBeTruthy()
       expect(storyCtx.chapters[campaign.firstChapter]?.campaign).toBe(id)
       expect(storyCtx.chapters[campaign.firstChapter]?.world).toBe(campaign.world)
     }
+  })
+
+  it('keeps only the five released stories publicly startable', () => {
+    expect(PUBLIC_CAMPAIGNS).toHaveLength(5)
+    expect(PUBLIC_CAMPAIGNS.every((campaign) => !addedCampaigns.includes(campaign.id))).toBe(true)
+  })
+
+  it('rejects coming-soon campaigns from the public new-game action', () => {
+    useGameStore.getState().newGame({ name: 'Tester', campaign: addedCampaigns[0] })
+    expect(useGameStore.getState().game).toBeNull()
+    expect(useGameStore.getState().error).toBe('That story is coming soon.')
+    useGameStore.setState({ error: null })
   })
 
   it('lets both opening approaches reach each of the chapter endings', () => {

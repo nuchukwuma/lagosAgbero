@@ -504,6 +504,7 @@
       "id": "abujaMirage",
       "title": "Abuja Big Boy: The Maitama Mirage",
       "art": "art/story-abuja-mirage.svg",
+      "comingSoon": true,
       "tagline": "A borrowed watch, an expired Wuse rent notice, and one ministry connection: can you build a future without selling a lie?",
       "hero": {
         "name": "Tunde",
@@ -580,6 +581,7 @@
       "id": "creekConfraternity",
       "title": "Port Harcourt Cultist: Creek & Confraternity",
       "art": "art/story-creek-confraternity.svg",
+      "comingSoon": true,
       "tagline": "No job, a neighborhood to protect, and a brotherhood with a price. The creek keeps every secret badly.",
       "hero": {
         "name": "Tamuno",
@@ -655,6 +657,7 @@
       "id": "forbesTrap",
       "title": "Lekki Tech-Bro: The Forbes List Trap",
       "art": "art/story-forbes-trap.svg",
+      "comingSoon": true,
       "tagline": "Your startup is out of runway. A flashy shortcut promises a new life and quietly takes your old one.",
       "hero": {
         "name": "Somto",
@@ -730,6 +733,7 @@
       "id": "ogaApprentice",
       "title": "Onitsha / Computer Village Hustler: Oga Master's Apprentice",
       "art": "art/story-oga-apprentice.svg",
+      "comingSoon": true,
       "tagline": "Three years in the market, a settlement denied, and a missing-stock accusation. Your name is the only capital you can keep.",
       "hero": {
         "name": "Chidi",
@@ -805,6 +809,7 @@
       "id": "sortOrCarryover",
       "title": "Campus Exam-Runz & Lecturer Syndicate: Sort or Carryover",
       "art": "art/story-sort-or-carryover.svg",
+      "comingSoon": true,
       "tagline": "Final year, a leaked paper, and a senate inquiry. You can protect students—or let the syndicate write your future.",
       "hero": {
         "name": "Kemi",

@@ -3,6 +3,8 @@
 import data from '../data/campaigns.json'
 
 export const CAMPAIGNS = data.campaigns
+export const PUBLIC_CAMPAIGNS = CAMPAIGNS.filter((campaign) => !campaign.comingSoon)
+export const isPublicCampaign = (id) => PUBLIC_CAMPAIGNS.some((campaign) => campaign.id === id)
 export const DEFAULT_CAMPAIGN = 'areaBoy'
 
 export function campaignById(id) {

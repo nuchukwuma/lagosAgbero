@@ -1,6 +1,6 @@
 import { endingsFound, chaptersDone } from '../game/store/saveSystem.js'
 import { storyCtx } from '../game/narrative/storyData.js'
-import { CAMPAIGNS, campaignEndings, chapterCampaign } from '../game/narrative/campaigns.js'
+import { PUBLIC_CAMPAIGNS, campaignEndings, chapterCampaign } from '../game/narrative/campaigns.js'
 import Icon from './Icon.jsx'
 
 // Your progress in each story: the chapters you've finished (on this
@@ -13,7 +13,7 @@ export default function EndingsScreen({ onBack }) {
     <div className="screen endings-screen">
       <h2>Progress</h2>
       <p className="muted">How far you've got in each story. Every story ends differently depending on what you chose; hints point the way to the endings you haven't seen.</p>
-      {CAMPAIGNS.map((c) => {
+      {PUBLIC_CAMPAIGNS.map((c) => {
         const endings = campaignEndings(storyCtx.endings, c.id)
         const got = endings.filter(([id]) => found.has(id)).length
         const chapters = Object.values(storyCtx.chapters)
