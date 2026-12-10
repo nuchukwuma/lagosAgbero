@@ -70,8 +70,8 @@ import RemotePlayers from '../online/RemotePlayers.jsx'
 //   speaker    who the camera frames and who plays "talk"
 //   freeRoam   player control + goal marker
 
-// dev builds, or any build opened with ?bench: expose the renderer for perf and memory checks
-const BENCH = import.meta.env.DEV || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('bench'))
+// Development builds expose the renderer for perf and memory checks.
+const BENCH = import.meta.env.DEV
 const DIALOGUE_VIEWS = new Set(['dialogue', 'choice', 'news'])
 const DEG = Math.PI / 180
 
@@ -205,7 +205,7 @@ export default function GameCanvas({ view, game, activity = null, paused = false
       onCreated={({ gl, scene, camera }) => {
         // reading back the compile logs makes the browser wait for every shader; only useful while developing
         gl.debug.checkShaderErrors = import.meta.env.DEV
-        if (BENCH) Object.assign(window, { __gl: gl, __scene: scene, __cam: camera, __THREE: THREE, __traffic: traffic }) // dev / ?bench: perf and memory checks
+        if (BENCH) Object.assign(window, { __gl: gl, __scene: scene, __cam: camera, __THREE: THREE, __traffic: traffic }) // Development perf and memory checks.
       }}
     >
       <ShaderWarmup />

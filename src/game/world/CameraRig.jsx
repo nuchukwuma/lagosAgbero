@@ -108,7 +108,7 @@ export default function CameraRig({ mode = 'follow', speaker = null, ceiling = n
     const near = speaker ? npcRegistry.get(speaker) : null
     const npc = near && Math.hypot(near.position.x - playerState.position.x, near.position.z - playerState.position.z) < 25 ? near : null
 
-    // photo mode (dev / ?bench tools only): a fixed camera for the menu art
+    // Photo mode (development tools): a fixed camera for the menu art.
     if (playerState.photo) {
       const ph = playerState.photo
       camera.position.set(...ph.pos)

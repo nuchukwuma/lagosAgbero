@@ -240,13 +240,7 @@ export default function GamesScreen({ onBack }) {
   )
 }
 
-/** Developer tools show in dev builds, or in any build opened once with ?dev in the address. */
+/** Developer tools are available only in actual development builds. */
 export function devToolsOn() {
-  if (import.meta.env.DEV) return true
-  try {
-    if (new URLSearchParams(window.location.search).has('dev')) window.localStorage.setItem('naijavice.dev', '1')
-    return window.localStorage.getItem('naijavice.dev') === '1'
-  } catch {
-    return false
-  }
+  return import.meta.env.DEV
 }

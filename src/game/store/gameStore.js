@@ -415,8 +415,8 @@ export const useGameStore = create((set, get) => {
 // Gameplay modes report back through the event bus.
 bus.on('mode:result', (result) => useGameStore.getState().modeResult(result))
 
-// dev builds, or any build opened with ?bench: scripted play-throughs and memory checks
-if (typeof window !== 'undefined' && (import.meta.env.DEV || new URLSearchParams(window.location.search).has('bench'))) {
+// Development builds expose stores for scripted play-throughs and memory checks.
+if (typeof window !== 'undefined' && import.meta.env.DEV) {
   window.__gameStore = useGameStore
   window.__playerState = playerState
   window.__settings = useSettings
